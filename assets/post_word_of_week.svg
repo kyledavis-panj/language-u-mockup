@@ -47,8 +47,8 @@
   <!-- Dino in circle (using real Dino from Language U CDN, clipped into circle) -->
   <g>
     <circle cx="760" cy="800" r="220" fill="#FFFFFF" stroke="#2B3A45" stroke-width="8"/>
-    <image href="dino_candidate_15.png" xlink:href="dino_candidate_15.png"
-           x="540" y="580" width="440" height="440" clip-path="url(#dinoClip)"/>
+    <image href="dino_mouth_open_web.png" xlink:href="dino_mouth_open_web.png"
+           x="570" y="600" width="380" height="380" clip-path="url(#dinoClip)" preserveAspectRatio="xMidYMid slice"/>
     <!-- Yellow burst behind -->
     <g transform="translate(760,800)">
       <g opacity="0.6">

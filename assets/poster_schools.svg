@@ -27,6 +27,10 @@
     <text y="18" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="14" fill="#2B3A45">20+ SCHOOLS</text>
   </g>
 
+  <!-- Small Dino accent (professional placement, bottom-left corner) -->
+  <image href="dino_main_web.png" xlink:href="dino_main_web.png"
+         x="780" y="340" width="280" height="300" preserveAspectRatio="xMidYMid meet" opacity="0.95"/>
+
   <!-- Headline -->
   <g text-anchor="start">
     <text x="80" y="380" font-family="Georgia, serif" font-weight="700" font-size="88" fill="#2B3A45">Spanish your</text>

@@ -115,6 +115,10 @@
     </g>
   </g>
 
+  <!-- Dino peeking with flag (top-left) -->
+  <image href="dino_flag_web.png" xlink:href="dino_flag_web.png"
+         x="80" y="300" width="200" height="230" preserveAspectRatio="xMidYMid meet"/>
+
   <!-- Info band -->
   <g>
     <rect x="80" y="1200" width="940" height="130" fill="#2B3A45" rx="20"/>

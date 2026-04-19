@@ -49,9 +49,9 @@
     <path d="M 60 640 Q 200 610 340 640 T 620 640 T 900 640 T 1040 640"/>
   </g>
 
-  <!-- Real Dino with music notes around (using birthday/party Dino which has musical energy) -->
-  <image href="dino_party.png" xlink:href="dino_party.png"
-         x="100" y="720" width="900" height="340" preserveAspectRatio="xMidYMid slice"/>
+  <!-- Dino dancing with maracas — perfect for music theme -->
+  <image href="dino_dancing_web.png" xlink:href="dino_dancing_web.png"
+         x="400" y="700" width="400" height="480" preserveAspectRatio="xMidYMid meet"/>
 
   <!-- Song list card -->
   <g transform="translate(550,1130)">

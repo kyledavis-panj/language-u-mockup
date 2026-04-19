@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 1600" width="1400" height="1600">
+  <!-- "Cartoonish Dino" exploration sheet — 6 punchier, flatter, MORE cartoon versions
+       using Lia's existing papercut Dinos as the character reference. These are design
+       directions Lia could commission an illustrator to build out. -->
+
+  <defs>
+    <!-- Posterize filter for "flatter color / cartoon" effect -->
+    <filter id="posterize" x="0%" y="0%" width="100%" height="100%">
+      <feComponentTransfer>
+        <feFuncR type="discrete" tableValues="0.1 0.4 0.75 1"/>
+        <feFuncG type="discrete" tableValues="0.1 0.4 0.75 1"/>
+        <feFuncB type="discrete" tableValues="0.1 0.4 0.75 1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Bold outline filter (dilate + outline) -->
+    <filter id="bigOutline" x="-10%" y="-10%" width="120%" height="120%">
+      <feMorphology operator="dilate" radius="6"/>
+      <feColorMatrix values="0 0 0 0 0.17  0 0 0 0 0.23  0 0 0 0 0.27  0 0 0 1 0"/>
+      <feComposite in="SourceGraphic" operator="over"/>
+    </filter>
+    <!-- Saturate boost -->
+    <filter id="saturate">
+      <feColorMatrix type="saturate" values="1.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1600" fill="#FFF6EA"/>
+
+  <!-- Title -->
+  <g transform="translate(700,80)" text-anchor="middle">
+    <text font-family="Georgia, serif" font-weight="700" font-size="42" fill="#2B3A45">"More Cartoon" — Dino variant explorations</text>
+    <text y="38" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#7a8693">Six directions an illustrator could take your existing papercut Dino. Pick your favorite, we commission it.</text>
+  </g>
+
+  <!-- Variant 1: Bold cel-shaded (big black outline, flat colors) -->
+  <g transform="translate(80,200)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#FFB26B" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 1</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Bold cel-shading</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">Thick outline, 3 flat color zones, no texture. Think: Saturday morning cartoon.</text>
+
+    <!-- Dino rendered with thick black outline + posterized -->
+    <g transform="translate(190,260)">
+      <!-- Sample silhouette rendered as thick-outlined simplified shape -->
+      <g stroke="#2B3A45" stroke-width="8" stroke-linejoin="round">
+        <!-- Tail -->
+        <path d="M 110 20 Q 160 0 180 -50 Q 150 -40 120 -20 Q 105 -5 100 10 Z" fill="#B93E1C"/>
+        <!-- Body -->
+        <ellipse cx="0" cy="30" rx="80" ry="70" fill="#D24727"/>
+        <!-- Belly -->
+        <ellipse cx="-5" cy="40" rx="50" ry="50" fill="#FFF6EA" stroke="none"/>
+        <!-- Head -->
+        <ellipse cx="-55" cy="-30" rx="55" ry="45" fill="#D24727"/>
+        <!-- Mouth -->
+        <path d="M -110 -20 Q -95 10 -55 -10" stroke="#2B3A45" stroke-width="6" fill="none"/>
+        <!-- Teeth -->
+        <path d="M -100 -18 l 4 10 l 4 -10" fill="#FFFFFF" stroke="#2B3A45" stroke-width="3"/>
+        <path d="M -88 -14 l 4 10 l 4 -10" fill="#FFFFFF" stroke="#2B3A45" stroke-width="3"/>
+        <path d="M -76 -12 l 4 10 l 4 -10" fill="#FFFFFF" stroke="#2B3A45" stroke-width="3"/>
+        <!-- Eye -->
+        <circle cx="-48" cy="-42" r="10" fill="#FFFFFF"/>
+        <circle cx="-46" cy="-40" r="5" fill="#2B3A45" stroke="none"/>
+        <!-- Tiny arm -->
+        <rect x="20" y="-5" width="40" height="18" rx="9" fill="#D24727"/>
+        <!-- Legs -->
+        <rect x="-40" y="95" width="30" height="28" rx="6" fill="#B93E1C"/>
+        <rect x="10" y="95" width="30" height="28" rx="6" fill="#B93E1C"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Variant 2: Chibi / kawaii (big head, small body) -->
+  <g transform="translate(500,200)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#B7E3DF" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 2</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Chibi / kawaii</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">Huge head, tiny body, sparkly eyes. Think: sticker-pack cute.</text>
+
+    <g transform="translate(190,290)">
+      <g stroke="#2B3A45" stroke-width="6" stroke-linejoin="round">
+        <!-- Tail (smaller) -->
+        <path d="M 55 10 Q 80 -10 85 -30 Q 65 -20 50 -5 Z" fill="#A63F18"/>
+        <!-- Small body -->
+        <ellipse cx="0" cy="30" rx="40" ry="40" fill="#D24727"/>
+        <!-- Huge head -->
+        <circle cx="0" cy="-60" r="80" fill="#D24727"/>
+        <!-- Big belly -->
+        <ellipse cx="0" cy="35" rx="26" ry="30" fill="#FFF6EA" stroke="none"/>
+        <!-- Tiny smile -->
+        <path d="M -25 -40 Q 0 -25 25 -40" stroke="#2B3A45" stroke-width="5" fill="none"/>
+        <!-- Teeny teeth -->
+        <path d="M -10 -35 l 3 8 l 3 -8" fill="#fff" stroke="#2B3A45" stroke-width="2"/>
+        <path d="M 5 -35 l 3 8 l 3 -8" fill="#fff" stroke="#2B3A45" stroke-width="2"/>
+        <!-- Big sparkly eyes -->
+        <circle cx="-30" cy="-70" r="18" fill="#FFFFFF"/>
+        <circle cx="30" cy="-70" r="18" fill="#FFFFFF"/>
+        <circle cx="-26" cy="-66" r="11" fill="#2B3A45" stroke="none"/>
+        <circle cx="34" cy="-66" r="11" fill="#2B3A45" stroke="none"/>
+        <circle cx="-22" cy="-70" r="3.5" fill="#FFFFFF" stroke="none"/>
+        <circle cx="38" cy="-70" r="3.5" fill="#FFFFFF" stroke="none"/>
+        <!-- Cheek blush -->
+        <circle cx="-55" cy="-30" r="10" fill="#F48BA5" opacity="0.6" stroke="none"/>
+        <circle cx="55" cy="-30" r="10" fill="#F48BA5" opacity="0.6" stroke="none"/>
+        <!-- Teeny arms -->
+        <rect x="15" y="20" width="20" height="10" rx="5" fill="#D24727"/>
+        <rect x="-35" y="20" width="20" height="10" rx="5" fill="#D24727"/>
+        <!-- Tiny feet -->
+        <ellipse cx="-18" cy="75" rx="12" ry="8" fill="#A63F18"/>
+        <ellipse cx="18" cy="75" rx="12" ry="8" fill="#A63F18"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Variant 3: Flat geometric vector (monoline, modern editorial) -->
+  <g transform="translate(920,200)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#FFF6EA" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 3</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Flat geometric</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">Built from simple shapes, monoline edges, tiny highlights. Editorial-friendly.</text>
+
+    <g transform="translate(190,270)" stroke="#2B3A45" stroke-width="3">
+      <!-- Tail -->
+      <path d="M 90 0 L 140 -30 L 120 -10 L 100 5 Z" fill="#D24727"/>
+      <!-- Body (rounded rect) -->
+      <rect x="-50" y="-40" width="100" height="100" rx="40" fill="#D24727"/>
+      <!-- Belly stripe -->
+      <rect x="-35" y="-10" width="70" height="60" rx="30" fill="#FFD29A" stroke="none"/>
+      <!-- Head (circle) -->
+      <circle cx="-70" cy="-50" r="45" fill="#D24727"/>
+      <!-- Snout -->
+      <rect x="-125" y="-55" width="40" height="25" rx="12" fill="#D24727"/>
+      <!-- Eye (circle + dot) -->
+      <circle cx="-70" cy="-60" r="8" fill="#FFFFFF"/>
+      <circle cx="-68" cy="-58" r="3.5" fill="#2B3A45" stroke="none"/>
+      <!-- Mouth (simple line) -->
+      <line x1="-120" y1="-35" x2="-90" y2="-35" stroke="#2B3A45" stroke-width="3"/>
+      <!-- Arm (line) -->
+      <line x1="20" y1="10" x2="50" y2="20" stroke="#2B3A45" stroke-width="6" stroke-linecap="round"/>
+      <!-- Legs (rounded rects) -->
+      <rect x="-30" y="55" width="20" height="30" rx="6" fill="#D24727"/>
+      <rect x="10" y="55" width="20" height="30" rx="6" fill="#D24727"/>
+      <!-- Hightlight dots -->
+      <circle cx="15" cy="-10" r="5" fill="#FFFFFF" opacity="0.6" stroke="none"/>
+      <circle cx="-80" cy="-75" r="4" fill="#FFFFFF" opacity="0.5" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Variant 4: "Sticker book" — thicker white border (die-cut effect) -->
+  <g transform="translate(80,660)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#F8D14A" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 4</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Sticker book</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">White "die-cut" border around the character. Feels stickery and collectible.</text>
+
+    <!-- Thick white outline around Dino silhouette -->
+    <g transform="translate(190,270)">
+      <!-- White sticker border (larger copy of shape) -->
+      <g stroke="#FFFFFF" stroke-width="30" stroke-linejoin="round" fill="#FFFFFF">
+        <path d="M 90 20 Q 140 0 155 -45 Q 125 -35 100 -15 Q 85 0 80 15 Z"/>
+        <ellipse cx="0" cy="30" rx="80" ry="70"/>
+        <ellipse cx="-60" cy="-35" rx="55" ry="45"/>
+        <rect x="-40" y="95" width="30" height="30" rx="6"/>
+        <rect x="10" y="95" width="30" height="30" rx="6"/>
+      </g>
+      <!-- Ink outline -->
+      <g stroke="#2B3A45" stroke-width="4" stroke-linejoin="round">
+        <path d="M 90 20 Q 140 0 155 -45 Q 125 -35 100 -15 Q 85 0 80 15 Z" fill="#B93E1C"/>
+        <ellipse cx="0" cy="30" rx="80" ry="70" fill="#D24727"/>
+        <ellipse cx="-5" cy="40" rx="50" ry="45" fill="#FFF6EA" stroke="none"/>
+        <ellipse cx="-60" cy="-35" rx="55" ry="45" fill="#D24727"/>
+        <path d="M -110 -25 Q -90 5 -60 -10" stroke-width="4" fill="none"/>
+        <path d="M -100 -22 l 3 8 l 3 -8 M -88 -18 l 3 8 l 3 -8 M -75 -16 l 3 8 l 3 -8" fill="#fff" stroke-width="2"/>
+        <circle cx="-52" cy="-45" r="8" fill="#FFFFFF"/>
+        <circle cx="-50" cy="-43" r="4" fill="#2B3A45" stroke="none"/>
+        <rect x="-40" y="95" width="30" height="30" rx="6" fill="#B93E1C"/>
+        <rect x="10" y="95" width="30" height="30" rx="6" fill="#B93E1C"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Variant 5: Hand-drawn wobble (kid's drawing feel) -->
+  <g transform="translate(500,660)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#FFF6EA" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 5</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Kid-drawn wobble</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">Hand-drawn line, wobbly edges, off-register colors. Feels like a kid made it.</text>
+
+    <g transform="translate(190,280)">
+      <!-- Off-register color blob (behind) -->
+      <g opacity="0.9" transform="translate(-4,-3)">
+        <path d="M 90 10 Q 135 -5 150 -40 Q 120 -30 95 -10 Q 80 5 75 15 Z" fill="#D24727" stroke="none"/>
+        <ellipse cx="0" cy="30" rx="75" ry="68" fill="#D24727" stroke="none"/>
+        <ellipse cx="-60" cy="-35" rx="55" ry="44" fill="#D24727" stroke="none"/>
+      </g>
+      <!-- Wobble outline path -->
+      <g fill="none" stroke="#2B3A45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tail wobble -->
+        <path d="M 85 15 Q 105 5 120 -5 Q 140 -20 145 -38 Q 125 -30 110 -18 Q 90 -5 75 10 Q 78 14 85 15 Z"/>
+        <!-- Body wobble -->
+        <path d="M -75 40 Q -80 10 -70 -15 Q -50 -40 -10 -40 Q 40 -42 60 -20 Q 80 10 70 55 Q 55 90 0 92 Q -55 88 -72 55 Q -76 48 -75 40 Z"/>
+        <!-- Head wobble -->
+        <path d="M -115 -40 Q -110 -75 -70 -78 Q -30 -80 -8 -50 Q -10 -30 -30 -18 Q -60 -12 -90 -18 Q -110 -25 -115 -40 Z"/>
+        <!-- Arm -->
+        <path d="M 25 5 Q 40 0 60 10"/>
+        <!-- Legs -->
+        <path d="M -30 90 L -30 120 Q -22 125 -14 122 L -14 92"/>
+        <path d="M 15 90 L 15 120 Q 24 125 32 122 L 32 92"/>
+        <!-- Smile -->
+        <path d="M -108 -35 Q -85 -10 -50 -30"/>
+        <!-- Teeth triangles -->
+        <path d="M -95 -28 l 3 8 l 3 -8" fill="#fff"/>
+        <path d="M -85 -22 l 3 8 l 3 -8" fill="#fff"/>
+      </g>
+      <!-- Eye -->
+      <circle cx="-55" cy="-50" r="5" fill="#2B3A45"/>
+    </g>
+  </g>
+
+  <!-- Variant 6: Retro 70s mascot (warm earth tones, halftone) -->
+  <g transform="translate(920,660)">
+    <rect x="0" y="0" width="380" height="420" rx="20" fill="#F4A460" stroke="#2B3A45" stroke-width="6"/>
+    <text x="20" y="30" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="14" fill="#2B3A45" letter-spacing="2">DIRECTION 6</text>
+    <text x="20" y="56" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#2B3A45">Retro mascot</text>
+    <text x="20" y="80" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#2B3A45">70s earth tones, halftone dots, sports-team energy. Think: college mascot.</text>
+
+    <g transform="translate(190,280)">
+      <!-- Halftone dot pattern behind -->
+      <g fill="#B85C2E" opacity="0.3">
+        <circle cx="-100" cy="-80" r="6"/><circle cx="-80" cy="-70" r="4"/><circle cx="-60" cy="-90" r="5"/>
+        <circle cx="80" cy="-80" r="5"/><circle cx="100" cy="-60" r="4"/><circle cx="120" cy="-40" r="6"/>
+        <circle cx="-90" cy="60" r="5"/><circle cx="100" cy="70" r="6"/><circle cx="-120" cy="20" r="4"/>
+      </g>
+      <g stroke="#2B3A45" stroke-width="6" stroke-linejoin="round">
+        <path d="M 85 20 Q 130 0 145 -45 Q 115 -35 90 -15 Z" fill="#8B3018"/>
+        <ellipse cx="0" cy="30" rx="75" ry="68" fill="#C04820"/>
+        <ellipse cx="-5" cy="45" rx="45" ry="40" fill="#F2E0C0" stroke="none"/>
+        <ellipse cx="-60" cy="-35" rx="52" ry="42" fill="#C04820"/>
+        <path d="M -110 -25 Q -90 5 -55 -10" stroke-width="5" fill="none"/>
+        <path d="M -100 -20 l 4 10 l 4 -10 M -85 -16 l 4 10 l 4 -10 M -70 -14 l 4 10 l 4 -10" fill="#fff" stroke-width="2"/>
+        <circle cx="-52" cy="-45" r="9" fill="#fff"/>
+        <circle cx="-48" cy="-43" r="5" fill="#2B3A45" stroke="none"/>
+        <!-- Retro eyebrow -->
+        <path d="M -65 -63 Q -52 -70 -38 -60" stroke-width="4" fill="none"/>
+        <rect x="-30" y="90" width="26" height="30" rx="4" fill="#8B3018"/>
+        <rect x="4" y="90" width="26" height="30" rx="4" fill="#8B3018"/>
+      </g>
+      <!-- Banner / pennant like he's a mascot -->
+      <g transform="translate(40,-40) rotate(10)">
+        <path d="M 0 0 L 100 -15 L 90 0 L 100 15 L 0 0 Z" fill="#F8D14A" stroke="#2B3A45" stroke-width="3"/>
+        <text x="40" y="4" font-family="Georgia, serif" font-weight="700" font-size="14" fill="#2B3A45">DINO!</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- How to read this section -->
+  <g transform="translate(80,1150)">
+    <rect x="0" y="0" width="1240" height="360" rx="20" fill="#2B3A45"/>
+    <text x="40" y="50" font-family="Georgia, serif" font-weight="700" font-size="28" fill="#F8D14A">How to use these explorations</text>
+    <text x="40" y="96" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#FFE8A3">These are DIRECTIONS, not finished art. Each shows a style an illustrator could take your existing Dino.</text>
+
+    <g font-family="'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#FFFFFF">
+      <text x="40" y="150"><tspan font-weight="800">Step 1 —</tspan> Pick the 1–2 directions that feel "most Dino" to you.</text>
+      <text x="40" y="180"><tspan font-weight="800">Step 2 —</tspan> We commission a real illustrator (Fiverr, 99designs, or a local artist) to build those into a full pose library: standing / sitting / jumping / waving / singing / sleeping / surprised / hugging.</text>
+      <text x="40" y="210"><tspan font-weight="800">Step 3 —</tspan> The new pose library gets used across all future social posts, curriculum art, posters, and stickers — WITHOUT replacing the existing papercut Dino. Think of it as "Dino expanded universe."</text>
+
+      <text x="40" y="260" font-weight="800" fill="#F8D14A">Why keep BOTH styles?</text>
+      <text x="40" y="286">The papercut Dino has heart — it's what Lia actually made, and that realness is part of the brand.</text>
+      <text x="40" y="310">The cartoon Dino would serve different jobs: motion graphics, animated videos, merch, stickers at small sizes where papercut texture gets muddy.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="700" y="1570" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="14" fill="#7a8693">Cartoon Dino exploration sheet · Language U Brand · April 2026</text>
+</svg>
