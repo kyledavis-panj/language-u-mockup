@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Language U — Design Reference Hub (for Lia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F47B3C; --maroon:#A63F18; --teal:#3AA6A0; --teal-light:#B7E3DF;
+    --yellow:#F8D14A; --pink:#F48BA5; --cream:#FFF6EA; --ink:#2B3A45;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 24px}
+  header{text-align:center;margin-bottom:48px}
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;font-weight:800;color:var(--teal)}
+  h1{font-family:'Fredoka',sans-serif;font-size:56px;color:var(--ink);margin:8px 0 10px;line-height:1}
+  h1 .accent{color:var(--orange)}
+  .lede{font-size:18px;color:#4a5560;max-width:640px;margin:0 auto 18px}
+  .pill{background:var(--yellow);color:var(--ink);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;display:inline-block}
+  section{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:32px;margin-bottom:28px;box-shadow:8px 8px 0 var(--yellow)}
+  section.teal{box-shadow:8px 8px 0 var(--teal-light)}
+  section.pink{box-shadow:8px 8px 0 var(--pink)}
+  section.orange{box-shadow:8px 8px 0 var(--orange)}
+  section h2{font-family:'Fredoka',sans-serif;font-size:30px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+  section h2 .emoji{font-size:38px}
+  section .sub{color:#7a8693;font-style:italic;margin:0 0 22px}
+
+  .featured{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+  .featured img{width:100%;border-radius:14px;border:3px solid var(--ink)}
+  .big-btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:16px 26px;border-radius:999px;font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;text-decoration:none;box-shadow:0 6px 0 #000;margin-top:14px}
+  .big-btn:hover{transform:translateY(-2px)}
+  .big-btn.orange{background:var(--orange);box-shadow:0 6px 0 #C85E26}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  @media (max-width:700px){.grid{grid-template-columns:1fr 1fr}.featured{grid-template-columns:1fr}h1{font-size:40px}}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}}
+  .card{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:transform .15s}
+  .card:hover{transform:translateY(-3px)}
+  .card a{text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%}
+  .thumb{aspect-ratio:1/1;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .thumb.tall{aspect-ratio:11/17}
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .label{padding:14px 16px;background:#fff}
+  .label h4{margin:0;font-family:'Fredoka',sans-serif;font-size:17px}
+  .label p{margin:4px 0 0;font-size:13px;color:#7a8693}
+  .download-row{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+  .dl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--cream);border:2px solid var(--ink);padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--ink)}
+  .dl:hover{background:var(--yellow)}
+
+  .doc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+  @media (max-width:700px){.doc-list{grid-template-columns:1fr}}
+  .doc{background:var(--cream);border:3px solid var(--ink);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink);transition:transform .15s}
+  .doc:hover{transform:translateY(-3px)}
+  .doc .icon{font-size:34px}
+  .doc h4{font-family:'Fredoka',sans-serif;font-size:18px;margin:8px 0 4px}
+  .doc p{margin:0;font-size:13px;color:#4a5560}
+
+  footer{text-align:center;padding:40px 24px 60px;color:#7a8693;font-size:14px}
+  .note{background:#FFF0E4;border:2px dashed var(--orange);border-radius:12px;padding:14px 20px;margin:20px 0;font-size:14px;color:#4a5560}
+  .note b{color:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">For Lia · Language U Design Hub</div>
+  <h1>Meet <span class="accent">Dino.</span> And everything else.</h1>
+  <p class="lede">Everything Claude + Kyle put together for you in one place. Click around, leave reactions in the reply email, we'll iterate on anything.</p>
+  <div class="pill">🦖 Permanent home — bookmark it, share it, whatever</div>
+</header>
+
+<!-- FEATURED: Meet Dino interactive page -->
+<section class="orange">
+  <div class="featured">
+    <div>
+      <h2><span class="emoji">💬</span> The interactive Meet Dino page</h2>
+      <p class="sub">Full mockup with the "Chat with Dino" feature — 50 Spanish learning questions, goofy sandwich-obsessed responses, mobile-friendly. Best viewed on a phone.</p>
+      <p>Scroll the page, then tap <b>¡Chatea con Dino!</b> and try the chip questions. Tap 🎲 <b>More</b> to shuffle new Spanish starters.</p>
+      <a class="big-btn orange" href="meet-dino/">Open the mockup →</a>
+    </div>
+    <div>
+      <img src="assets/post_word_of_week.png" alt="Dino's Palabra of the Week post preview"/>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL POST -->
+<section>
+  <h2><span class="emoji">📱</span> Instagram post concept</h2>
+  <p class="sub">"Dino's Palabra of the Week" — a recurring weekly franchise. Swap the word each week, keep the rest.</p>
+  <div class="grid" style="grid-template-columns:1fr">
+    <div class="card" style="max-width:400px;margin:0 auto">
+      <a href="assets/post_word_of_week.png" target="_blank">
+        <div class="thumb"><img src="assets/post_word_of_week.png" alt="Word of the Week post"/></div>
+        <div class="label">
+          <h4>Dino's Palabra of the Week</h4>
+          <p>1080×1080 · Instagram square</p>
+        </div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/post_word_of_week.png" download>PNG</a>
+        <a class="dl" href="assets/post_word_of_week.svg" download>SVG (editable)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKERS -->
+<section class="pink">
+  <h2><span class="emoji">🪪</span> Sticker designs</h2>
+  <p class="sub">Three sticker concepts. Give them out to students to build collection momentum + word-of-mouth.</p>
+  <div class="grid">
+    <div class="card">
+      <a href="assets/sticker_passport_stamp.png" target="_blank">
+        <div class="thumb"><img src="assets/sticker_passport_stamp.png" alt="Passport stamp sticker"/></div>
+        <div class="label"><h4>Passport Stamp</h4><p>Circular die-cut · the headliner</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/sticker_passport_stamp.png" download>PNG</a>
+        <a class="dl" href="assets/sticker_passport_stamp.svg" download>SVG</a>
+      </div>
+    </div>
+    <div class="card">
+      <a href="assets/sticker_dino_says_set.png" target="_blank">
+        <div class="thumb"><img src="assets/sticker_dino_says_set.png" alt="Dino Says sticker set"/></div>
+        <div class="label"><h4>Dino Says… 6-pack</h4><p>¡BAILA! ¡CANTA! ¡SALTA! ¡ABRAZA! ¡LEE! ¡RÍE!</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/sticker_dino_says_set.png" download>PNG</a>
+        <a class="dl" href="assets/sticker_dino_says_set.svg" download>SVG</a>
+      </div>
+    </div>
+    <div class="card">
+      <a href="assets/sticker_amigo_badge.png" target="_blank">
+        <div class="thumb"><img src="assets/sticker_amigo_badge.png" alt="Amigo badge sticker"/></div>
+        <div class="label"><h4>Soy Amigo de Dino</h4><p>Shield-style · for program finishers</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/sticker_amigo_badge.png" download>PNG</a>
+        <a class="dl" href="assets/sticker_amigo_badge.svg" download>SVG</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTERS -->
+<section class="teal">
+  <h2><span class="emoji">📄</span> Poster designs</h2>
+  <p class="sub">Four posters for different audiences. All 11×17 portrait — print at 200% for 200 DPI.</p>
+  <div class="grid">
+    <div class="card">
+      <a href="assets/poster_amigos.png" target="_blank">
+        <div class="thumb tall"><img src="assets/poster_amigos.png" alt="Looking for Amigos recruitment poster"/></div>
+        <div class="label"><h4>Looking for Amigos</h4><p>Recruitment · tear-off tabs</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/poster_amigos.png" download>PNG</a>
+        <a class="dl" href="assets/poster_amigos.svg" download>SVG</a>
+      </div>
+    </div>
+    <div class="card">
+      <a href="assets/poster_singalong.png" target="_blank">
+        <div class="thumb tall"><img src="assets/poster_singalong.png" alt="Sing Along music poster"/></div>
+        <div class="label"><h4>Sing Along</h4><p>Music · for libraries + music stores</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/poster_singalong.png" download>PNG</a>
+        <a class="dl" href="assets/poster_singalong.svg" download>SVG</a>
+      </div>
+    </div>
+    <div class="card">
+      <a href="assets/poster_summercamp.png" target="_blank">
+        <div class="thumb tall"><img src="assets/poster_summercamp.png" alt="Summer Camp Passport poster"/></div>
+        <div class="label"><h4>Summer Camp Passport</h4><p>Camp registration · passport theme</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/poster_summercamp.png" download>PNG</a>
+        <a class="dl" href="assets/poster_summercamp.svg" download>SVG</a>
+      </div>
+    </div>
+    <div class="card">
+      <a href="assets/poster_schools.png" target="_blank">
+        <div class="thumb tall"><img src="assets/poster_schools.png" alt="Schools & Centers B2B poster"/></div>
+        <div class="label"><h4>Schools &amp; Centers</h4><p>B2B · for preschool directors</p></div>
+      </a>
+      <div class="download-row">
+        <a class="dl" href="assets/poster_schools.png" download>PNG</a>
+        <a class="dl" href="assets/poster_schools.svg" download>SVG</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section>
+  <h2><span class="emoji">📚</span> Reference docs</h2>
+  <p class="sub">Background guides + the voice recording script for the "Dino speaks in Lia's voice" upgrade.</p>
+  <div class="doc-list">
+    <a class="doc" href="docs/brand_guide.html">
+      <div class="icon">🎨</div>
+      <h4>Brand Reference</h4>
+      <p>Color palette, wordmarks, typography, Dino character library, voice guidelines.</p>
+    </a>
+    <a class="doc" href="docs/meet_dino_copy.html">
+      <div class="icon">📝</div>
+      <h4>Meet Dino — Squarespace Copy</h4>
+      <p>Ready-to-paste content for the new /meet-dino page, with block types + asset pointers.</p>
+    </a>
+    <a class="doc" href="docs/dino_voice_script.html">
+      <div class="icon">🎤</div>
+      <h4>Dino Voice Recording Script</h4>
+      <p>~50 phrases to record in Dino's voice. ~45 min of your time. Unlocks Dino speaking in YOUR voice.</p>
+    </a>
+  </div>
+</section>
+
+<div class="note">
+  <b>How to use this page:</b> click anything to view or download. Most things are available in both PNG (ready to share/print) and SVG (editable in Figma, Illustrator, or any vector tool). Reply to the email thread with your reactions and we'll iterate on anything.
+</div>
+
+<footer>
+  Built for Lia Andrews · Language U · April 2026<br>
+  Claude + Kyle · reply to the email thread for revisions
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- Design sheet: 6 individual "Dino Says..." action stickers in a 3x2 grid. -->
+  <!-- Each sticker = 360x360, intended for die-cut at that size. White background for presentation only. -->
+
+  <rect width="1200" height="1200" fill="#FFF6EA"/>
+
+  <text x="600" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="32" fill="#2B3A45">DINO SAYS… · sticker pack</text>
+  <text x="600" y="88" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#F47B3C">Language U · Spanish through Fun</text>
+
+  <!-- Reusable mini-Dino (simplified maroon silhouette, T-Rex shape) -->
+  <defs>
+    <symbol id="miniDino" viewBox="0 0 180 180">
+      <!-- Tail -->
+      <path d="M 130 100 Q 170 85 175 50 Q 160 55 140 75 Q 125 90 120 95 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Body -->
+      <ellipse cx="85" cy="115" rx="65" ry="55" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <!-- Belly -->
+      <ellipse cx="82" cy="128" rx="40" ry="35" fill="#F0D8CC"/>
+      <!-- Head -->
+      <ellipse cx="55" cy="75" rx="42" ry="36" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <!-- Snout -->
+      <path d="M 20 80 Q 8 72 22 62 Q 30 55 52 60 L 55 95 Q 30 98 20 80 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <!-- Mouth line with teeth -->
+      <path d="M 18 78 L 55 78" stroke="#2B3A45" stroke-width="3"/>
+      <path d="M 22 78 l 3 6 l 3 -6 M 30 78 l 3 6 l 3 -6 M 38 78 l 3 6 l 3 -6 M 46 78 l 3 6 l 3 -6" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+      <!-- Eye -->
+      <circle cx="68" cy="65" r="7" fill="#FFFFFF" stroke="#2B3A45" stroke-width="2"/>
+      <circle cx="70" cy="67" r="3" fill="#2B3A45"/>
+      <!-- Tiny arm -->
+      <path d="M 100 115 l 22 -6 l -4 12 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+      <!-- Legs -->
+      <rect x="70" y="155" width="18" height="18" rx="4" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+      <rect x="100" y="155" width="18" height="18" rx="4" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+    </symbol>
+  </defs>
+
+  <!-- Sticker card component -->
+  <!-- Each sticker: circle with Dino + big Spanish word + English sub -->
+
+  <!-- STICKER 1: ¡BAILA! (dance) -->
+  <g transform="translate(40,130)">
+    <circle cx="180" cy="180" r="170" fill="#F8D14A" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <use href="#miniDino" x="70" y="60" width="160" height="160" transform="rotate(-8 180 180)"/>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡BAILA!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(dance!)</text>
+  </g>
+
+  <!-- STICKER 2: ¡CANTA! (sing) -->
+  <g transform="translate(420,130)">
+    <circle cx="180" cy="180" r="170" fill="#B7E3DF" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <use href="#miniDino" x="70" y="60" width="160" height="160"/>
+    <!-- Music notes -->
+    <g fill="#2B3A45">
+      <text x="80" y="80" font-size="28" font-weight="700">♪</text>
+      <text x="250" y="110" font-size="36" font-weight="700">♫</text>
+      <text x="280" y="200" font-size="24" font-weight="700">♪</text>
+    </g>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡CANTA!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(sing!)</text>
+  </g>
+
+  <!-- STICKER 3: ¡SALTA! (jump) -->
+  <g transform="translate(800,130)">
+    <circle cx="180" cy="180" r="170" fill="#F48BA5" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <!-- Jump lines -->
+    <g stroke="#2B3A45" stroke-width="3" stroke-linecap="round" fill="none">
+      <path d="M 70 230 l 18 -18"/>
+      <path d="M 270 230 l -18 -18"/>
+      <path d="M 90 260 l 20 0"/>
+      <path d="M 260 260 l -20 0"/>
+    </g>
+    <use href="#miniDino" x="70" y="40" width="160" height="160"/>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡SALTA!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(jump!)</text>
+  </g>
+
+  <!-- STICKER 4: ¡ABRAZA! (hug) -->
+  <g transform="translate(40,610)">
+    <circle cx="180" cy="180" r="170" fill="#FFB26B" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <!-- Hearts -->
+    <g fill="#E86A5C">
+      <path d="M 70 80 c -8 -8 -20 0 -10 12 l 10 12 l 10 -12 c 10 -12 -2 -20 -10 -12 Z"/>
+      <path d="M 290 100 c -6 -6 -16 0 -8 10 l 8 10 l 8 -10 c 8 -10 -2 -16 -8 -10 Z"/>
+    </g>
+    <use href="#miniDino" x="70" y="60" width="160" height="160"/>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡ABRAZA!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(hug!)</text>
+  </g>
+
+  <!-- STICKER 5: ¡LEE! (read) -->
+  <g transform="translate(420,610)">
+    <circle cx="180" cy="180" r="170" fill="#D8F0B8" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <use href="#miniDino" x="70" y="60" width="160" height="160"/>
+    <!-- Book -->
+    <g transform="translate(220,160)">
+      <rect x="0" y="0" width="60" height="44" fill="#FFFFFF" stroke="#2B3A45" stroke-width="3"/>
+      <line x1="30" y1="0" x2="30" y2="44" stroke="#2B3A45" stroke-width="2"/>
+      <line x1="6" y1="14" x2="26" y2="14" stroke="#2B3A45" stroke-width="1"/>
+      <line x1="6" y1="22" x2="26" y2="22" stroke="#2B3A45" stroke-width="1"/>
+      <line x1="6" y1="30" x2="26" y2="30" stroke="#2B3A45" stroke-width="1"/>
+      <line x1="34" y1="14" x2="54" y2="14" stroke="#2B3A45" stroke-width="1"/>
+      <line x1="34" y1="22" x2="54" y2="22" stroke="#2B3A45" stroke-width="1"/>
+    </g>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡LEE!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(read!)</text>
+  </g>
+
+  <!-- STICKER 6: ¡RÍE! (laugh) -->
+  <g transform="translate(800,610)">
+    <circle cx="180" cy="180" r="170" fill="#FFE8A3" stroke="#2B3A45" stroke-width="6"/>
+    <circle cx="180" cy="180" r="158" fill="none" stroke="#2B3A45" stroke-width="2" stroke-dasharray="4 6"/>
+    <!-- HAHAs -->
+    <g fill="#2B3A45" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="20">
+      <text x="60" y="90" transform="rotate(-10 60 90)">HA!</text>
+      <text x="240" y="80" transform="rotate(8 240 80)">HA!</text>
+      <text x="260" y="220" transform="rotate(-5 260 220)">HA!</text>
+      <text x="50" y="210" transform="rotate(12 50 210)">HA!</text>
+    </g>
+    <use href="#miniDino" x="70" y="60" width="160" height="160"/>
+    <text x="180" y="290" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="42" fill="#2B3A45">¡RÍE!</text>
+    <text x="180" y="320" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45">(laugh!)</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="1160" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7a8693">Give to amigos who complete a session · collect all 6</text>
+</svg>

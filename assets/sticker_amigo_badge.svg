@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <!-- Classic enamel-pin / badge style. Shield shape, rounded bottom. -->
+  <defs>
+    <linearGradient id="badgeBG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB26B"/>
+      <stop offset="100%" stop-color="#F47B3C"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="50%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Shield path -->
+  <path d="M 110 80 Q 110 60 130 60 L 470 60 Q 490 60 490 80 L 490 340 Q 490 460 300 540 Q 110 460 110 340 Z"
+        fill="url(#badgeBG)" stroke="#2B3A45" stroke-width="8"/>
+  <!-- Gloss highlight -->
+  <path d="M 110 80 Q 110 60 130 60 L 470 60 Q 490 60 490 80 L 490 340 Q 490 460 300 540 Q 110 460 110 340 Z"
+        fill="url(#gloss)"/>
+
+  <!-- Inner border -->
+  <path d="M 130 100 Q 130 82 148 82 L 452 82 Q 470 82 470 100 L 470 338 Q 470 440 300 515 Q 130 440 130 338 Z"
+        fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.7"/>
+
+  <!-- Banner ribbon at top -->
+  <g>
+    <path d="M 130 130 L 470 130 L 460 170 L 140 170 Z" fill="#2B3A45"/>
+    <text x="300" y="160" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="28" fill="#F8D14A" letter-spacing="4">OFICIAL</text>
+  </g>
+
+  <!-- Main text: SOY AMIGO DE DINO -->
+  <g fill="#FFFFFF" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900">
+    <text x="300" y="240" font-size="46">SOY</text>
+    <text x="300" y="290" font-size="46">AMIGO</text>
+    <text x="300" y="328" font-size="20" font-style="italic" font-weight="500">(I'm Dino's friend)</text>
+  </g>
+
+  <!-- Central Dino mini character -->
+  <g transform="translate(300,410)">
+    <!-- White oval behind Dino -->
+    <ellipse cx="0" cy="10" rx="90" ry="70" fill="#FFFFFF" stroke="#2B3A45" stroke-width="5"/>
+    <g transform="translate(-70,-50) scale(0.78)">
+      <!-- Simplified maroon Dino (reuse structure) -->
+      <path d="M 130 100 Q 170 85 175 50 Q 160 55 140 75 Q 125 90 120 95 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="85" cy="115" rx="65" ry="55" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <ellipse cx="82" cy="128" rx="40" ry="35" fill="#F0D8CC"/>
+      <ellipse cx="55" cy="75" rx="42" ry="36" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <path d="M 20 80 Q 8 72 22 62 Q 30 55 52 60 L 55 95 Q 30 98 20 80 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="4"/>
+      <path d="M 18 78 L 55 78" stroke="#2B3A45" stroke-width="3"/>
+      <path d="M 22 78 l 3 6 l 3 -6 M 30 78 l 3 6 l 3 -6 M 38 78 l 3 6 l 3 -6 M 46 78 l 3 6 l 3 -6" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+      <circle cx="68" cy="65" r="7" fill="#FFFFFF" stroke="#2B3A45" stroke-width="2"/>
+      <circle cx="70" cy="67" r="3" fill="#2B3A45"/>
+      <path d="M 100 115 l 22 -6 l -4 12 Z" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+      <rect x="70" y="155" width="18" height="18" rx="4" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+      <rect x="100" y="155" width="18" height="18" rx="4" fill="#A63F18" stroke="#2B3A45" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- DE DINO ribbon below -->
+  <g transform="translate(300,500)">
+    <path d="M -100 0 L 100 0 L 110 18 L 100 36 L -100 36 L -110 18 Z" fill="#2B3A45"/>
+    <text y="24" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="22" fill="#F8D14A">DE DINO 🦖</text>
+  </g>
+
+  <!-- Tiny stars -->
+  <g fill="#F8D14A">
+    <path d="M 160 215 l 4 -3 l 5 2 l -2 -5 l 4 -4 l -5 0 l -2 -5 l -2 5 l -5 0 l 4 4 l -2 5 z"/>
+    <path d="M 445 215 l 4 -3 l 5 2 l -2 -5 l 4 -4 l -5 0 l -2 -5 l -2 5 l -5 0 l 4 4 l -2 5 z"/>
+  </g>
+</svg>

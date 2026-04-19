@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 1700" width="1100" height="1700">
+  <!-- Music-forward poster. 11x17 portrait. -->
+  <defs>
+    <linearGradient id="musicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B7E3DF"/>
+      <stop offset="100%" stop-color="#7FC7C0"/>
+    </linearGradient>
+    <radialGradient id="spotLight" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="1700" fill="url(#musicGrad)"/>
+  <rect width="1100" height="1700" fill="url(#spotLight)"/>
+
+  <!-- Floating music notes (background decoration) -->
+  <g fill="#2B3A45" opacity="0.1">
+    <text x="120" y="250" font-size="120" font-weight="900">♪</text>
+    <text x="900" y="320" font-size="100" font-weight="900">♫</text>
+    <text x="80" y="920" font-size="140" font-weight="900">♩</text>
+    <text x="950" y="1050" font-size="130" font-weight="900">♬</text>
+    <text x="200" y="1450" font-size="110" font-weight="900">♫</text>
+    <text x="820" y="1480" font-size="120" font-weight="900">♪</text>
+  </g>
+
+  <!-- Guitar-pick accent at top -->
+  <g transform="translate(550,130)">
+    <path d="M -90 -40 Q -90 -70 -60 -80 Q -10 -95 40 -90 Q 90 -85 100 -50 Q 100 -15 40 60 Q 10 100 -10 100 Q -30 100 -60 60 Q -100 0 -90 -40 Z"
+          fill="#F47B3C" stroke="#2B3A45" stroke-width="5"/>
+    <text y="-20" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF" letter-spacing="3">LANGUAGE U</text>
+    <text y="0" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="13" fill="#FFE8A3">Spanish through Fun</text>
+  </g>
+
+  <!-- Headline -->
+  <g text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900">
+    <text x="550" y="310" fill="#2B3A45" font-size="72">YOUR KID WILL BE</text>
+    <text x="550" y="400" fill="#F47B3C" font-size="84">SINGING IN SPANISH</text>
+    <text x="550" y="480" fill="#2B3A45" font-size="72">BY FRIDAY.</text>
+  </g>
+
+  <text x="550" y="540" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#2B3A45">Not a promise. A pattern.</text>
+
+  <!-- Decorative sound wave / staff lines -->
+  <g stroke="#2B3A45" stroke-width="3" fill="none" opacity="0.6">
+    <path d="M 60 600 Q 200 570 340 600 T 620 600 T 900 600 T 1040 600"/>
+    <path d="M 60 620 Q 200 650 340 620 T 620 620 T 900 620 T 1040 620"/>
+    <path d="M 60 640 Q 200 610 340 640 T 620 640 T 900 640 T 1040 640"/>
+  </g>
+
+  <!-- Real Dino with music notes around (using birthday/party Dino which has musical energy) -->
+  <image href="dino_party.png" xlink:href="dino_party.png"
+         x="100" y="720" width="900" height="340" preserveAspectRatio="xMidYMid slice"/>
+
+  <!-- Song list card -->
+  <g transform="translate(550,1130)">
+    <rect x="-400" y="0" width="800" height="240" rx="20" fill="#FFFFFF" stroke="#2B3A45" stroke-width="5"/>
+    <text x="0" y="42" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="28" fill="#2B3A45">🎵 DINO + MS. LIA'S GREATEST HITS</text>
+    <line x1="-340" y1="60" x2="340" y2="60" stroke="#2B3A45" stroke-width="2" opacity="0.4"/>
+    <g font-family="'Helvetica Neue', Arial, sans-serif" fill="#2B3A45">
+      <text x="-360" y="100" font-size="24" font-weight="800">1.</text>
+      <text x="-330" y="100" font-size="24" font-weight="700">¿Cómo te llamas?</text>
+      <text x="330" y="100" text-anchor="end" font-size="18" fill="#7a8693" font-style="italic">NEW RELEASE ✨</text>
+
+      <text x="-360" y="140" font-size="24" font-weight="800">2.</text>
+      <text x="-330" y="140" font-size="24" font-weight="700">Hola, hola, ¿cómo estás?</text>
+      <text x="330" y="140" text-anchor="end" font-size="18" fill="#7a8693" font-style="italic">classroom classic</text>
+
+      <text x="-360" y="180" font-size="24" font-weight="800">3.</text>
+      <text x="-330" y="180" font-size="24" font-weight="700">The Colors Song</text>
+      <text x="330" y="180" text-anchor="end" font-size="18" fill="#7a8693" font-style="italic">sing-along</text>
+
+      <text x="-360" y="220" font-size="24" font-weight="800">+</text>
+      <text x="-330" y="220" font-size="20" font-style="italic" fill="#F47B3C">…and 20 more on our YouTube channel</text>
+    </g>
+  </g>
+
+  <!-- QR + CTA -->
+  <g transform="translate(550,1440)">
+    <rect x="-260" y="0" width="520" height="180" rx="20" fill="#2B3A45"/>
+    <!-- QR placeholder -->
+    <rect x="-230" y="20" width="140" height="140" fill="#FFFFFF"/>
+    <g fill="#2B3A45">
+      <rect x="-218" y="32" width="36" height="36"/>
+      <rect x="-124" y="32" width="36" height="36"/>
+      <rect x="-218" y="124" width="36" height="36"/>
+      <rect x="-170" y="76" width="14" height="14"/>
+      <rect x="-150" y="96" width="14" height="14"/>
+      <rect x="-130" y="130" width="14" height="14"/>
+      <rect x="-200" y="90" width="10" height="10"/>
+      <rect x="-112" y="110" width="10" height="10"/>
+    </g>
+    <text x="40" y="60" text-anchor="start" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="30" fill="#FFFFFF">LISTEN FREE</text>
+    <text x="40" y="98" text-anchor="start" font-family="Georgia, serif" font-size="18" fill="#FFE8A3">Scan the QR or visit</text>
+    <text x="40" y="128" text-anchor="start" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="22" fill="#FFFFFF">languageuniv.com/music</text>
+    <text x="40" y="158" text-anchor="start" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#B7E3DF">YouTube · Spotify · Apple Music</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="550" y="1660" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#2B3A45" opacity="0.85">Spanish music for kids 2–10 · Language U · @language_univ</text>
+</svg>

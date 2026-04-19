@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Meet Dino — Language U</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F47B3C;
+    --orange-light:#FFB26B;
+    --cream:#FFF6EA;
+    --teal:#3AA6A0;
+    --teal-light:#B7E3DF;
+    --ink:#2B3A45;
+    --yellow:#F8D14A;
+    --pink:#F48BA5;
+    --green:#5BB36A;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#E8ECEF;font-family:'Nunito',system-ui,sans-serif;color:var(--ink)}
+
+  /* ===== Browser chrome ===== */
+  .chrome{max-width:1280px;margin:24px auto;background:#DCE1E6;border-radius:14px 14px 0 0;box-shadow:0 10px 40px rgba(0,0,0,.15);overflow:hidden}
+  .chrome-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#DCE1E6;border-bottom:1px solid #C4CAD0}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#FF605C}.dot.y{background:#FFBD44}.dot.g{background:#00CA4E}
+  .urlbar{flex:1;margin-left:12px;background:#fff;border-radius:8px;padding:6px 14px;display:flex;align-items:center;gap:8px;font-size:13px;color:#555;font-family:ui-monospace,Menlo,monospace}
+  .lock{width:12px;height:12px;border:2px solid #7a8;border-radius:3px 3px 2px 2px;position:relative}
+  .lock:before{content:"";position:absolute;top:-5px;left:2px;width:6px;height:6px;border:2px solid #7a8;border-bottom:none;border-radius:6px 6px 0 0}
+  .tabs{display:flex;gap:4px;padding:6px 10px 0;background:#DCE1E6}
+  .tab{background:#fff;padding:6px 14px;border-radius:8px 8px 0 0;font-size:12px;color:#333;display:flex;align-items:center;gap:6px}
+  .site{background:#fff}
+
+  /* ===== Site nav ===== */
+  nav.site-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid #F0E9DF}
+  .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;color:var(--ink);letter-spacing:.5px}
+  .logo span{color:var(--orange)}
+  .nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;color:#5a6770}
+  .nav-links a{color:inherit;text-decoration:none}
+  .nav-links a.active{color:var(--orange)}
+  .nav-cta{background:var(--orange);color:#fff;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 4px 0 #C85E26}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:72px 40px 90px;background:
+    radial-gradient(ellipse at 20% 10%, #FFD29A 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 80%, #B7E3DF 0%, transparent 50%),
+    var(--cream);
+    overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;max-width:1100px;margin:0 auto}
+  .eyebrow{display:inline-block;background:#fff;color:var(--teal);font-weight:800;font-size:12px;letter-spacing:2px;padding:6px 14px;border-radius:999px;border:2px solid var(--teal-light)}
+  h1{font-family:'Fredoka',sans-serif;font-size:76px;line-height:.95;margin:18px 0 14px;color:var(--ink)}
+  h1 .accent{color:var(--orange)}
+  .lede{font-size:19px;line-height:1.55;color:#4a5560;max-width:520px}
+  .quote-bubble{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 22px;margin-top:26px;position:relative;max-width:480px;font-size:17px;font-weight:600;color:var(--ink);box-shadow:6px 6px 0 var(--yellow)}
+  .quote-bubble:before{content:"";position:absolute;bottom:-14px;left:48px;width:22px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+  .cta-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 5px 0 #C85E26}
+  .btn-secondary{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+
+  /* Dino in hero - uses SVG */
+  .hero-dino{display:flex;justify-content:center;align-items:center;position:relative}
+  .hero-dino svg{width:100%;max-width:480px;height:auto;filter:drop-shadow(0 18px 0 rgba(0,0,0,.06))}
+  .float-note{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-weight:700;font-size:13px;box-shadow:4px 4px 0 var(--pink);transform:rotate(-4deg)}
+  .float-note.n1{top:14%;right:4%;background:var(--yellow)}
+  .float-note.n2{bottom:22%;left:-2%;background:var(--teal-light);transform:rotate(5deg)}
+  .confetti{position:absolute;inset:0;pointer-events:none}
+  .confetti span{position:absolute;width:10px;height:10px;border-radius:50%;opacity:.7}
+
+  /* ===== Fun facts strip ===== */
+  .facts{background:var(--ink);color:#fff;padding:32px 40px}
+  .facts-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;max-width:1100px;margin:0 auto;text-align:center}
+  .fact .n{font-family:'Fredoka',sans-serif;font-size:42px;color:var(--yellow)}
+  .fact .l{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#c9d3db;margin-top:4px}
+
+  /* ===== Dino's favorites ===== */
+  .favorites{padding:80px 40px;background:#fff}
+  .section-head{text-align:center;max-width:700px;margin:0 auto 48px}
+  .section-head h2{font-family:'Fredoka',sans-serif;font-size:46px;margin:6px 0;color:var(--ink)}
+  .section-head .kicker{color:var(--orange);font-weight:800;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+  .fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+  .fav{background:var(--cream);border-radius:22px;padding:28px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--yellow)}
+  .fav.b{box-shadow:6px 6px 0 var(--teal-light)}
+  .fav.c{box-shadow:6px 6px 0 var(--pink)}
+  .fav h3{font-family:'Fredoka',sans-serif;font-size:24px;margin:10px 0 8px}
+  .fav p{margin:0;font-size:15px;line-height:1.5;color:#4a5560}
+  .fav .emoji{font-size:42px}
+
+  /* ===== In the Wild (real photo) ===== */
+  .wild{padding:80px 40px;background:var(--cream);position:relative;overflow:hidden}
+  .wild-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .polaroid{background:#fff;padding:18px 18px 60px;border-radius:4px;box-shadow:12px 14px 0 rgba(43,58,69,.1),0 2px 12px rgba(0,0,0,.12);transform:rotate(-3deg);position:relative}
+  .polaroid img{display:block;width:100%;height:auto;border-radius:2px}
+  .polaroid .caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:'Fredoka',sans-serif;font-size:17px;color:var(--ink)}
+  .wild-text .kicker{color:var(--teal);font-weight:800;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+  .wild-text h2{font-family:'Fredoka',sans-serif;font-size:44px;margin:6px 0 16px;color:var(--ink);line-height:1.05}
+  .wild-text p{font-size:17px;line-height:1.55;color:#4a5560}
+  .wild-quote{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:18px 22px;margin-top:22px;box-shadow:6px 6px 0 var(--pink);font-size:16px;font-weight:600}
+  .wild-quote small{display:block;font-weight:500;color:#7a8693;margin-top:6px}
+
+  /* ===== Dino's Adventures (mood strip) ===== */
+  .moods{padding:80px 40px;background:#fff}
+  .mood-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1100px;margin:0 auto}
+  .mood{border:3px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;transition:transform .15s}
+  .mood:hover{transform:translateY(-4px)}
+  .mood .thumb{aspect-ratio:1/1;overflow:hidden;background:var(--cream)}
+  .mood .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .mood .label{padding:14px 16px;background:#fff}
+  .mood .label h4{font-family:'Fredoka',sans-serif;font-size:19px;margin:0 0 4px;color:var(--ink)}
+  .mood .label p{margin:0;font-size:13px;color:#7a8693;line-height:1.4}
+  .mood.a{box-shadow:6px 6px 0 var(--orange)}
+  .mood.b{box-shadow:6px 6px 0 var(--teal)}
+  .mood.c{box-shadow:6px 6px 0 var(--pink)}
+  .mood.d{box-shadow:6px 6px 0 var(--yellow)}
+
+  /* ===== Listen section ===== */
+  .listen{padding:80px 40px;background:linear-gradient(180deg,var(--teal-light),#fff)}
+  .listen-card{max-width:900px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1.5fr;gap:32px;align-items:center;box-shadow:8px 8px 0 var(--ink)}
+  .player{background:var(--ink);border-radius:20px;padding:24px;color:#fff;text-align:center}
+  .player .disc{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #F47B3C, #A63F18);margin:0 auto 14px;position:relative}
+  .player .disc:after{content:"";position:absolute;top:50%;left:50%;width:18px;height:18px;background:var(--ink);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px var(--cream)}
+  .player .title{font-weight:800;font-size:17px}
+  .player .artist{font-size:13px;color:#c9d3db;margin-top:2px}
+  .player .controls{display:flex;justify-content:center;gap:16px;margin-top:14px;font-size:18px}
+  .bar{height:4px;background:#4a5560;border-radius:4px;margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:35%;background:var(--yellow)}
+
+  /* ===== CTA ===== */
+  .final{padding:80px 40px;background:var(--orange);text-align:center;color:#fff}
+  .final h2{font-family:'Fredoka',sans-serif;font-size:52px;margin:0 0 12px}
+  .final p{font-size:18px;max-width:560px;margin:0 auto 28px;opacity:.95}
+  .btn-white{background:#fff;color:var(--orange);box-shadow:0 5px 0 #C85E26}
+
+  /* ===== Footer ===== */
+  footer{padding:32px 40px;background:var(--ink);color:#c9d3db;font-size:13px;text-align:center}
+
+  /* ===== Chat with Dino CTA ===== */
+  .chat-cta{padding:80px 40px;background:linear-gradient(135deg,#FFD29A 0%,#FFB26B 100%);text-align:center;position:relative;overflow:hidden}
+  .chat-cta:before,.chat-cta:after{content:"🦖";position:absolute;font-size:120px;opacity:.08}
+  .chat-cta:before{top:20px;left:40px;transform:rotate(-15deg)}
+  .chat-cta:after{bottom:20px;right:40px;transform:rotate(15deg)}
+  .chat-cta-inner{max-width:720px;margin:0 auto;position:relative}
+  .chat-cta .kicker{color:#B9441E;font-weight:800;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+  .chat-cta h2{font-family:'Fredoka',sans-serif;font-size:52px;margin:8px 0 14px;color:var(--ink);line-height:1}
+  .chat-cta p{font-size:18px;color:#4a5560;margin:0 0 32px}
+  .chat-big-btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:22px 40px;border-radius:999px;font-family:'Fredoka',sans-serif;font-size:26px;font-weight:700;text-decoration:none;box-shadow:0 8px 0 #000,0 14px 30px rgba(0,0,0,.2);cursor:pointer;border:none;transition:transform .1s}
+  .chat-big-btn:hover{transform:translateY(-2px)}
+  .chat-big-btn:active{transform:translateY(4px);box-shadow:0 4px 0 #000,0 6px 20px rgba(0,0,0,.2)}
+  .chat-big-btn .em{font-size:34px}
+  .chat-hints{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .chat-hint{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .1s}
+  .chat-hint:hover{transform:translateY(-2px);background:var(--yellow)}
+
+  /* ===== Chat Modal ===== */
+  .chat-overlay{position:fixed;inset:0;background:rgba(43,58,69,.55);z-index:100;display:none;align-items:flex-end;justify-content:center;padding:0}
+  .chat-overlay.open{display:flex}
+  @media (min-width:900px){.chat-overlay{align-items:center;padding:24px}}
+  .chat-modal{background:#fff;width:100%;max-width:540px;height:min(90vh,780px);border-radius:24px 24px 0 0;display:flex;flex-direction:column;box-shadow:0 -20px 60px rgba(0,0,0,.3);overflow:hidden;animation:slideUp .3s ease-out}
+  @media (min-width:900px){.chat-modal{border-radius:24px}}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .chat-head{background:var(--orange);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:14px;border-bottom:3px solid #C85E26}
+  .chat-avatar{width:48px;height:48px;border-radius:50%;background:#fff center/cover no-repeat;background-image:url('https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/acfb73ca-0992-46f3-8908-752ec50d64f1/16.png?format=300w');border:3px solid #fff;box-shadow:0 2px 0 #C85E26;flex-shrink:0}
+  .chat-title{flex:1}
+  .chat-title h3{margin:0;font-family:'Fredoka',sans-serif;font-size:20px}
+  .chat-title .status{font-size:12px;opacity:.9;display:flex;align-items:center;gap:6px}
+  .chat-title .status:before{content:"";width:8px;height:8px;background:#5BB36A;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(91,179,106,.3)}
+  .chat-close{background:rgba(255,255,255,.25);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .chat-close:hover{background:rgba(255,255,255,.4)}
+
+  .chat-body{flex:1;overflow-y:auto;padding:20px;background:var(--cream);display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:78%;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.4;animation:pop .25s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .msg.dino{background:#fff;border:2px solid var(--ink);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:3px 3px 0 var(--yellow)}
+  .msg.user{background:var(--teal);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;font-weight:600}
+  .msg.typing{background:#fff;border:2px solid var(--ink);border-bottom-left-radius:4px;align-self:flex-start;display:flex;gap:4px;padding:14px 18px}
+  .msg.typing span{width:8px;height:8px;background:var(--ink);border-radius:50%;opacity:.4;animation:bounce 1.2s infinite}
+  .msg.typing span:nth-child(2){animation-delay:.15s}
+  .msg.typing span:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,60%,100%{opacity:.4;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+  .chat-chips{padding:12px 14px 4px;background:var(--cream);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%;box-sizing:border-box;overflow:hidden}
+  .chip{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .1s}
+  .chip:hover{transform:translateY(-2px);background:var(--yellow)}
+  .chip.chip-shuffle{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip.chip-shuffle:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  .chat-input-row{padding:14px;background:#fff;border-top:2px solid var(--cream);display:flex;gap:10px;align-items:center}
+  .chat-input{flex:1;background:var(--cream);border:2px solid transparent;border-radius:999px;padding:12px 18px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+  .chat-input:focus{border-color:var(--orange);background:#fff}
+  .chat-send{background:var(--orange);color:#fff;border:none;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #C85E26;flex-shrink:0}
+  .chat-send:hover{transform:translateY(-1px)}
+  .chat-send:active{transform:translateY(2px);box-shadow:0 1px 0 #C85E26}
+  .chat-footer-note{padding:8px 16px;background:#fff;font-size:11px;color:#7a8693;text-align:center;border-top:1px solid var(--cream)}
+
+  /* ===== MOBILE OPTIMIZATIONS (chat is mostly used here) ===== */
+  .chat-big-btn,.chat-hint,.chip,.chat-send,.chat-close{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+  @media (max-width: 720px) {
+    /* CTA section scales down */
+    .chat-cta{padding:56px 22px}
+    .chat-cta h2{font-size:38px}
+    .chat-cta p{font-size:16px;margin-bottom:24px}
+    .chat-big-btn{font-size:20px;padding:18px 28px;width:100%;max-width:340px;justify-content:center}
+    .chat-big-btn .em{font-size:26px}
+    .chat-hints{gap:8px;margin-top:22px}
+    .chat-hint{font-size:13px;padding:8px 12px}
+
+    /* Modal goes full-screen on phones */
+    .chat-overlay{padding:0;align-items:stretch}
+    .chat-modal{
+      max-width:100%;
+      height:100dvh; /* dynamic viewport height — handles iOS browser chrome */
+      border-radius:0;
+      /* Safe area padding for notch/home indicator */
+      padding-top:env(safe-area-inset-top, 0);
+      padding-bottom:env(safe-area-inset-bottom, 0);
+    }
+    .chat-head{padding:14px 16px;gap:12px}
+    .chat-avatar{width:42px;height:42px}
+    .chat-title h3{font-size:18px}
+    .chat-close{width:44px;height:44px;font-size:22px} /* bigger tap target */
+    .chat-body{padding:16px}
+    .msg{max-width:85%;font-size:16px;padding:12px 14px}
+    /* Mobile: 2-column grid for bulletproof fit across all phone widths */
+    .chat-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:10px 12px 4px}
+    .chip{font-size:13px;padding:9px 8px;text-align:center;overflow:hidden;text-overflow:ellipsis;display:inline-block;min-width:0}
+    .chip.chip-shuffle{grid-column:1 / -1;padding:10px 12px;font-weight:700} /* shuffle spans full row */
+    .chat-input-row{padding:12px;gap:8px}
+    .chat-input{
+      font-size:16px; /* >= 16px prevents iOS auto-zoom on focus */
+      padding:14px 18px;
+    }
+    .chat-send{width:52px;height:52px;font-size:22px} /* thumb-sized */
+  }
+
+  /* Ensure the input never triggers zoom even on desktop (future-proofing) */
+  .chat-input{font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="chrome">
+  <div class="chrome-bar">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <div class="urlbar"><div class="lock"></div> languageuniv.com/meet-dino</div>
+  </div>
+  <div class="tabs">
+    <div class="tab">🦕 Meet Dino — Language U</div>
+  </div>
+
+  <div class="site">
+    <!-- NAV -->
+    <nav class="site-nav">
+      <div class="logo">Language<span>U</span></div>
+      <div class="nav-links">
+        <a href="#">About</a>
+        <a href="#" class="active">Meet Dino</a>
+        <a href="#">Programs</a>
+        <a href="#">Calendar</a>
+        <a href="#">Store</a>
+      </div>
+      <a href="#" class="nav-cta">Register</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="confetti">
+        <span style="top:8%;left:14%;background:var(--yellow)"></span>
+        <span style="top:22%;left:44%;background:var(--teal)"></span>
+        <span style="top:62%;left:8%;background:var(--pink)"></span>
+        <span style="top:78%;left:40%;background:var(--yellow)"></span>
+        <span style="top:14%;left:72%;background:var(--pink)"></span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">¡HOLA AMIGOS!</span>
+          <h1>Meet <span class="accent">Dino.</span></h1>
+          <p class="lede">He's green, he's a little bit silly, and he <b>only speaks Spanish</b>. He's also the reason your kid will come home singing <em>"¿Cómo te llamas?"</em> at the dinner table.</p>
+
+          <div class="quote-bubble">
+            "She's still Dino's number one fan — and he's hers."<br>
+            <span style="font-weight:400;color:#7a8693">— Parent of a 4-year-old amiga</span>
+          </div>
+
+          <div class="cta-row">
+            <a href="#" class="btn btn-primary">🎟️ Find a Class with Dino</a>
+            <a href="#" class="btn btn-secondary">🎵 Hear Dino Sing</a>
+          </div>
+        </div>
+
+        <div class="hero-dino">
+          <div class="float-note n1">Habla español 🇪🇸</div>
+          <div class="float-note n2">Loves maracas 🪇</div>
+          <!-- Real Dino from Language U site -->
+          <img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/3bca1877-bf43-4982-bd7c-13628dfc0083/15.png" alt="Dino the dinosaur reading a world map" style="max-width:480px;width:100%;height:auto;border-radius:24px;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--yellow)"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTS -->
+    <section class="facts">
+      <div class="facts-inner">
+        <div class="fact"><div class="n">7</div><div class="l">Years teaching amigos</div></div>
+        <div class="fact"><div class="n">1,000+</div><div class="l">Songs sung in class</div></div>
+        <div class="fact"><div class="n">0</div><div class="l">Words of English</div></div>
+        <div class="fact"><div class="n">∞</div><div class="l">High-fives given</div></div>
+      </div>
+    </section>
+
+    <!-- IN THE WILD (real puppet photo) -->
+    <section class="wild">
+      <div class="wild-inner">
+        <div class="polaroid">
+          <img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/1732061766122-C3ZT7WMVOX2901DKIEXD/image-asset.jpeg?format=1200w" alt="Ms. Lia and a young amiga with Dino the puppet at a library story time"/>
+          <div class="caption">Hockessin Library · Spanish FUN Story Time 🦖❤️</div>
+        </div>
+        <div class="wild-text">
+          <div class="kicker">Dino IRL</div>
+          <h2>He's a puppet. He's also a little bit real.</h2>
+          <p>Dino comes to every class, library story time, summer camp, and birthday party with Ms. Lia. He high-fives, he sings, he steals snacks, and he exclusively speaks Spanish — which is how your kid ends up speaking it too.</p>
+          <div class="wild-quote">
+            "She is still Dino's number one fan and I am still hers. May you forever rawr as loud as Dino."
+            <small>— Ms. Lia, on a returning amiga at Hockessin Library</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DINO'S ADVENTURES (mood strip) -->
+    <section class="moods">
+      <div class="section-head">
+        <div class="kicker">Dino's Many Adventures</div>
+        <h2>Where you'll find him</h2>
+      </div>
+      <div class="mood-grid">
+        <a class="mood a" href="#">
+          <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/3bca1877-bf43-4982-bd7c-13628dfc0083/15.png" alt="Dino with a world map"/></div>
+          <div class="label"><h4>🗺️ Spanish Classes</h4><p>Every Tuesday & Thursday. Dino insists.</p></div>
+        </a>
+        <a class="mood b" href="#">
+          <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/a259d1a0-b2d4-4f0d-b09d-a4ae03f9064f/Copy+of+homepage.v2.png" alt="Dino with a birthday cake"/></div>
+          <div class="label"><h4>🎂 Birthday Parties</h4><p>He brings the cake. And the maracas.</p></div>
+        </a>
+        <a class="mood c" href="#">
+          <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/acfb73ca-0992-46f3-8908-752ec50d64f1/16.png" alt="Dino with a calendar"/></div>
+          <div class="label"><h4>📅 Community Events</h4><p>Libraries, zoos, story times near you.</p></div>
+        </a>
+        <a class="mood d" href="#">
+          <div class="thumb"><img src="https://images.squarespace-cdn.com/content/v1/5501ff9ae4b0472e61272eac/290d84ac-9915-422d-8c2d-826de5099ddf/Less+Tall+Banner.png" alt="Dino on the Spanish Adventures banner"/></div>
+          <div class="label"><h4>🎵 Spanish Adventures</h4><p>Starring Dino, Ms. Lia, and amigos.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAT WITH DINO CTA -->
+    <section class="chat-cta">
+      <div class="chat-cta-inner">
+        <div class="kicker">NEW · Just for amigos</div>
+        <h2>Chat with Dino!</h2>
+        <p>Dino loves meeting new amigos. Ask him anything — about Spanish, about dinosaurs, about sandwiches (his favorite). He'll always answer, usually with a terrible joke. 🦖🥪</p>
+        <button class="chat-big-btn" id="openChat" type="button">
+          <span class="em">💬</span> ¡Chatea con Dino!
+        </button>
+        <div class="chat-hints">
+          <span class="chat-hint" data-seed="Tell me a joke!">😂 Tell me a joke!</span>
+          <span class="chat-hint" data-seed="What's your favorite food?">🌮 What's your favorite food?</span>
+          <span class="chat-hint" data-seed="Sing me a song">🎵 Sing me a song</span>
+          <span class="chat-hint" data-seed="How do you say hello in Spanish?">👋 How do you say hello?</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTEN -->
+    <section class="listen">
+      <div class="listen-card">
+        <div class="player">
+          <div class="disc"></div>
+          <div class="title">¿Cómo te llamas?</div>
+          <div class="artist">Dino &amp; Ms. Lia</div>
+          <div class="bar"><i></i></div>
+          <div class="controls">⏮ ▶ ⏭</div>
+        </div>
+        <div>
+          <div class="kicker" style="color:var(--teal);font-weight:800;letter-spacing:2px;font-size:12px">LISTEN FREE</div>
+          <h2 style="font-family:'Fredoka';margin:6px 0 10px;font-size:36px">Dino's newest song</h2>
+          <p style="line-height:1.5;color:#4a5560;margin:0 0 18px">A silly, sing-alongable earworm about names. Warning: will be stuck in your head by dinner.</p>
+          <a href="#" class="btn btn-primary">Play on YouTube →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <h2>Come say ¡hola!</h2>
+      <p>Fall classes open soon. Find a Language U class near you and let Dino do what he does best.</p>
+      <a href="#" class="btn btn-white">See Fall Classes →</a>
+    </section>
+
+    <footer>
+      © 2026 Language U · Spanish through Fun · Wilmington, DE
+    </footer>
+  </div>
+</div>
+
+<!-- CHAT WITH DINO MODAL -->
+<div class="chat-overlay" id="chatOverlay" role="dialog" aria-modal="true" aria-label="Chat with Dino">
+  <div class="chat-modal">
+    <div class="chat-head">
+      <div class="chat-avatar" aria-hidden="true"></div>
+      <div class="chat-title">
+        <h3>Dino 🦖</h3>
+        <div class="status">Online · eating a sandwich</div>
+      </div>
+      <button class="chat-close" id="closeChat" type="button" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input-row" id="chatForm" autocomplete="off">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Ask Dino anything…" maxlength="140"/>
+      <button class="chat-send" type="submit" aria-label="Send">➤</button>
+    </form>
+    <div class="chat-footer-note">Dino is a friendly character — responses are pre-written 🦖</div>
+  </div>
+</div>
+
+<script>
+// ===== DINO'S RESPONSE LIBRARY =====
+// Each entry has keywords (lowercase) and a response. First match wins.
+const DINO_BRAIN = [
+  // --- Greetings ---
+  { keys: ["hi","hello","hey","hola","howdy","yo","sup"],
+    r: ["¡HOLA, amigo! 🦖 Soy Dino. Ready for some seriously silly Spanish?",
+        "¡HOOOOLA! 👋 You just talked to a dinosaur. That's gotta be a top-5 day, right?",
+        "Hiii! I was just eating a sandwich. What's up? 🥪"] },
+
+  // --- Name ---
+  { keys: ["your name","llamas","who are you","llamo","name"],
+    r: ["¡Me llamo Dino! Rhymes with 'bee-no,' 'tee-no,' and 'cappuccino.' I had coffee on the brain. ☕",
+        "I'm Dino! Dino the T-Rex. My agent says I should mention: also available for birthday parties. 🎂"] },
+
+  // --- Age ---
+  { keys: ["old","age","birthday","how young","how many years"],
+    r: ["I'm 65 MILLION years old. My birthday cake would not fit in the oven. Or the kitchen. Or Delaware. 🎂",
+        "Old enough to remember when Pluto was a planet. 🦕"] },
+
+  // --- Food (SANDWICHES!) ---
+  { keys: ["favorite food","favorite foods","best food","what do you eat","what you eat","eat"],
+    r: ["SANDWICHES! 🥪🥪🥪 Any kind. ALL kinds. Peanut butter. Turkey. Jelly-on-jelly. One time I ate a sandwich the size of a SOFA. True dino story.",
+        "I eat EVERYTHING. Sandwiches. Shoes. Homework. One time I ate a guitar — it tasted like ROCK and roll. 🎸🍽️",
+        "Sandwiches. The answer is always sandwiches. Pizza? Flat sandwich. Taco? Folded sandwich. Burrito? Wrapped sandwich. MIND BLOWN. 🤯"] },
+
+  { keys: ["sandwich","sandwiches","sub","hoagie"],
+    r: ["SANDWICHES ARE THE BEST FOOD. 🥪 I wrote a song about them. Wanna hear it? It goes: 'SANDWICH SANDWICH SANDWICH' — that's the whole song.",
+        "You said the magic word. 🥪 ¡UN SÁNDWICH, por favor! (A sandwich, please!) Now YOU'RE fluent."] },
+
+  { keys: ["pizza"],
+    r: ["PIZZA! 🍕 Technically a flat sandwich. I've done the research. Trust me."] },
+  { keys: ["taco"],
+    r: ["¡TACO! 🌮 Folded sandwich. See where this is going? EVERYTHING is a sandwich. I have thoughts."] },
+  { keys: ["cheese","queso"],
+    r: ["¡QUESO! 🧀 My favorite 5-letter word. Tied with 'RAWR!' — but RAWR is 4 letters. Whatever. Both great."] },
+  { keys: ["churro"],
+    r: ["¡CHURROS! 🫓 Long, sugary, crispy… basically dessert sandwiches. Are you seeing the pattern yet?"] },
+  { keys: ["potato","papa"],
+    r: ["¡PAPA! 🥔 That's 'potato' in Spanish! Mash it, fry it, put it ON A SANDWICH. A papa sandwich. I'm inventing food right now."] },
+  { keys: ["fruit","manzana","apple","banana","banana"],
+    r: ["¡MANZANAS! ¡BANANAS! 🍎🍌 Fruit is great. But you know what's better? Fruit IN a sandwich. (I will not apologize.)"] },
+
+  // --- Colors ---
+  { keys: ["color","colors","colour","favorite color","rojo"],
+    r: ["¡ROJO! 🔴 That's RED. Like my scales. Like a tomato. Like the sauce on a pepperoni sandwich. I'm seeing a theme.",
+        "Colors I love: ROJO, AZUL, AMARILLO, VERDE, ROSA, MORADO! (Red, blue, yellow, green, pink, purple!) What color are you wearing?"] },
+
+  // --- Numbers ---
+  { keys: ["count","number","numbers","how many","cuenta"],
+    r: ["¡UNO, DOS, TRES, CUATRO, CINCO, SEIS, SIETE, OCHO, NUEVE, DIEZ! 🎉 You try! Use your fingers. (Unlike me. Tiny arms.)",
+        "I can count to 10 in Spanish! But only if I use my toes. My arms are too short. 🦖"] },
+
+  // --- Songs ---
+  { keys: ["sing","song","music","canta","cantar","sing me"],
+    r: ["🎵 HOLA HOLA ¿cómo estás? HOLA HOLA muy bien gracias! 🎵 That's my HIT SONG. Top of the DINO CHARTS 12 weeks running.",
+        "🎵 Soy Dino Dino Dino, me gusta comer el SÁNDWICH! 🎵 It's a work in progress."] },
+
+  // --- Jokes ---
+  { keys: ["joke","funny","laugh","make me laugh","another joke"],
+    r: ["Why did the sandwich cross the road? TO GET TO MY MOUTH. 🥪🦖 I'll be here all week, amigos!",
+        "What do you call a dinosaur who speaks Spanish? ¡UN EXCELLENTE amigo! ...That wasn't funny. Let me try again. *dramatic breath* — You know what, nevermind.",
+        "Why don't dinosaurs use phones? Because my arms are too TINY to text. 🦖📱 This is a real problem for me.",
+        "Knock knock. Who's there? DINO. Dino who? Dino what to have for lunch, got any sandwiches? 🥪"] },
+
+  // --- Home / Friends ---
+  { keys: ["where live","where do you live","your house","home","live"],
+    r: ["I live at Language U! 🏡 My cave is full of maracas, sandwiches, and one very confused gecko."] },
+  { keys: ["friend","amigo","amiga","buddies","pal"],
+    r: ["EVERY amigo who says ¡HOLA! to me is my best friend. That officially includes YOU. Welcome to the club. 🦖❤️",
+        "You want to be my friend? ¡SÍ! Done. Welcome to CLUB DE DINO. Membership: free. Sandwiches: mandatory. 🥪"] },
+
+  // --- Spanish basics ---
+  { keys: ["say hello","say hi","hello in spanish","hi in spanish"],
+    r: ["¡HOLA! 👋 Say it LOUDER. Like you just found five bucks in your pocket. ¡HOOOLAAAA!"] },
+  { keys: ["say goodbye","say bye","bye","goodbye","adios"],
+    r: ["¡ADIÓS, amigo! 👋 Or ¡HASTA LUEGO! Or just ¡CHAU! That last one's fancy. I'm fancy sometimes."] },
+  { keys: ["thank","thanks","gracias"],
+    r: ["¡DE NADA! 🦖 That means 'you're welcome!' What a polite amigo you are. You just earned 10 Dino Points. (Points are pretend.)"] },
+  { keys: ["please","por favor"],
+    r: ["¡POR FAVOR! My favorite fancy word. Try saying 'POR FAVOR' at dinner — parents say you might get DOS desserts. (Results may vary.)"] },
+  { keys: ["love","te amo","i love you","amor"],
+    r: ["¡TE AMO! 💚🦖 That means 'I love you!' You just said 'I love you' to a dinosaur. Your life is now officially better."] },
+
+  // --- Feelings ---
+  { keys: ["happy","feliz","glad"],
+    r: ["I'M SO FELIZ! 😄 *does flamenco with tiny arms* That's FELIZ = happy! Say it with me: ¡FELIZ!"] },
+  { keys: ["sad","triste","upset","cry"],
+    r: ["Aww, ¡no estés triste! Here, take a virtual sandwich. 🥪 Sandwiches fix EVERYTHING. Real dinos know this."] },
+  { keys: ["scared","scary","miedo","afraid"],
+    r: ["I'm only scary if you're a LETTUCE LEAF. 🥬😱 Otherwise I'm basically a cuddly potato with teeth. 🥔🦖"] },
+
+  // --- Actions ---
+  { keys: ["dance","bailar","baila"],
+    r: ["¡BAILA! 💃 I dance BADLY. With huge dino feet. It's a workout for the furniture. Dance with me!"] },
+  { keys: ["roar","rawr","raaar","loud","loud noise"],
+    r: ["¡RAAAAAWR! 🦖 YOUR TURN! Don't be shy. Scare the cat. Scare the couch. ROAR back at me!"] },
+  { keys: ["jump","salta","saltar"],
+    r: ["¡SALTA! 🦘 I JUMP! Well, I TRY. Earth shakes. Windows rattle. Ms. Lia goes 'DINO PLEASE.' 🦖"] },
+  { keys: ["run","corre","correr"],
+    r: ["¡CORRE! I RUN! Usually toward a sandwich. 🥪🦖💨"] },
+
+  // --- Dino facts ---
+  { keys: ["t-rex","t rex","what kind","species","dinosaur type","what dinosaur"],
+    r: ["I'M A T-REX! 🦖 My arms are TINY but my heart is GRANDE. Perfect design, honestly. Don't @ me."] },
+  { keys: ["arms","tiny arms","small arms"],
+    r: ["Yes my arms are TINY. 💪(mini) It's a design choice. High fashion. Don't make it weird."] },
+  { keys: ["teeth","tooth","bite"],
+    r: ["My teeth? They're for smiling MOSTLY. And chomping sandwiches. Not for biting amigos. 🥪🦖"] },
+
+  // --- People ---
+  { keys: ["ms lia","miss lia","lia","teacher"],
+    r: ["MS. LIA IS MY BEST HUMAN. 💕 She feeds me sandwiches, teaches me songs, and tolerates my jokes. She's basically a hero."] },
+  { keys: ["mom","mama","mamá","mommy","mother"],
+    r: ["¡MAMÁ! My mamá was a HUGE T-Rex. Gave the best dino hugs. Still calls me every Sunday. 💚"] },
+  { keys: ["dad","papa","papá","father","daddy"],
+    r: ["¡PAPÁ! My papá taught me to ROAR. And to share (still learning that one). 🦖"] },
+
+  // --- Activities / School ---
+  { keys: ["class","school","learn","escuela","lesson"],
+    r: ["I go to class with Ms. Lia! We sing, we dance, we eat snacks. Basically heaven. ¿Vienes? (Wanna come?)"] },
+  { keys: ["summer","camp"],
+    r: ["SUMMER CAMP! ☀️🥪 Missions, crafts, OUTSIDE SANDWICHES. Outside sandwiches hit different. You should come."] },
+  { keys: ["birthday","party","parties"],
+    r: ["BIRTHDAY PARTIES?! 🎂 I'm there. I bring the cake. I bring the maracas. I sometimes forget to bring pants."] },
+  { keys: ["music","maraca","instrument","guitar"],
+    r: ["MARACAS! 🪇🪇🪇 Best instrument ever. I could shake these forever. Sometimes I do. Ms. Lia hides them at bedtime."] },
+
+  // --- Magic / Silly ---
+  { keys: ["magic","trick","illusion"],
+    r: ["¡ABRACADABRA-SANDWICH-BRA! ✨🥪 *makes sandwich appear* Oh no. I ate it. MAGIC IS HARD."] },
+  { keys: ["adventure","explore","travel"],
+    r: ["¡AVENTURA! 🗺️ I've been to the moon, the jungle, AND the kitchen. The kitchen had the best snacks."] },
+  { keys: ["sleep","tired","nap","dormir"],
+    r: ["ZZZ... 😴 Dinos LOVE naps. It's why we slept for 65 million years. NAP CHAMPIONS. Zzz."] },
+
+  // --- Goofy kid stuff ---
+  { keys: ["poop","poo","popó"],
+    r: ["HA! You said POOP! 💩 That's 'popó' in Spanish. Now it's educational. You're learning!"] },
+  { keys: ["fart","toot","gas"],
+    r: ["💨 ¡TOOT! That's dinosaur Spanish for 'excuse me!' Blame the sandwiches. It's always the sandwiches."] },
+  { keys: ["butt","booty","trasero"],
+    r: ["'Trasero'! That means butt in Spanish. 🍑 You're welcome. Teacher, I taught a kid something today!"] },
+
+  // --- Animals ---
+  { keys: ["animal","dog","cat","pet","perro","gato"],
+    r: ["¡PERRO! ¡GATO! Dogs and cats! I love them both. But my favorite animal is Ms. Lia. She's the coolest. 🙋‍♀️"] },
+
+  // --- Closer ---
+  { keys: ["bye dino","later","see ya","see you","gotta go"],
+    r: ["¡ADIÓS, amigo! 👋 Come back soon! I'll save you a sandwich. Probably. No promises. 🥪"] },
+
+  // ===== SPANISH LEARNING — "How do you say X?" =====
+  // --- Yes / No / Sorry ---
+  { keys: ["say yes","yes in spanish","how say yes","sí"],
+    r: ["¡SÍ! (SEE) 👍 YES! Just one letter off from 'see.' SÍ, see? I love a pun."] },
+  { keys: ["say no","no in spanish"],
+    r: ["¡NO! Same word. Same meaning. Easiest Spanish word EVER. 🦖 You're a natural."] },
+  { keys: ["say sorry","how say sorry","perdón","lo siento"],
+    r: ["¡PERDÓN! (pehr-DOHN) Sorry! Or ¡LO SIENTO! (low see-EN-toh) Spanish has TWO sorries. Useful if you do two oops in a row."] },
+
+  // --- Colors ---
+  { keys: ["say red","red in spanish"],
+    r: ["¡ROJO! 🔴 (say ROH-ho) That's red! Like my scales. Like ketchup. Like a sunburned tomato."] },
+  { keys: ["say blue","blue in spanish","azul"],
+    r: ["¡AZUL! 🔵 (ah-SOOL) That's blue! Like the sky. Like Bluey. Like blueberry on a sandwich."] },
+  { keys: ["say green","green in spanish","verde"],
+    r: ["¡VERDE! 🟢 (VER-day) That's green! Like broccoli. Which I REFUSE to eat. (Don't tell Ms. Lia.)"] },
+  { keys: ["say yellow","yellow in spanish","amarillo"],
+    r: ["¡AMARILLO! 🟡 (ah-mah-REE-yo) Yellow! Hardest color to say. Easiest color to spot. 🌞"] },
+  { keys: ["say purple","purple in spanish","morado"],
+    r: ["¡MORADO! 🟣 (moh-RAH-do) Purple! Fancy color. Kings wear it. Dinos wear it on Tuesdays. 👑"] },
+  { keys: ["say pink","pink in spanish","rosa"],
+    r: ["¡ROSA! 🌸 (ROH-sah) Pink! Like bubblegum. Like flamingos. Like my cheeks when I laugh."] },
+  { keys: ["say orange","orange in spanish","naranja"],
+    r: ["¡NARANJA! 🟠 (nah-RAHN-ha) Orange! ALSO the word for the fruit. Spanish is efficient. 🍊"] },
+  { keys: ["say black","black in spanish","negro"],
+    r: ["¡NEGRO! ⚫ (NEH-gro) Black! Like the night. Like my shiny dinosaur eyes."] },
+  { keys: ["say white","white in spanish","blanco"],
+    r: ["¡BLANCO! ⚪ (BLAHN-ko) White! Like my teeth. Like a sandwich bun. Like a fluffy cloud. ☁️"] },
+  { keys: ["say brown","brown in spanish","marrón"],
+    r: ["¡MARRÓN! 🟤 (mah-RROHN) Brown! Like chocolate. Like mud. Like chocolate MUD — which should be a food."] },
+
+  // --- Numbers ---
+  { keys: ["say one","one in spanish","uno"],
+    r: ["¡UNO! (OO-no) ☝️ ONE! Like one sandwich. Which is NOT enough."] },
+  { keys: ["say two","two in spanish","dos"],
+    r: ["¡DOS! (DOHSS) ✌️ TWO! Two sandwiches. Getting closer to enough."] },
+  { keys: ["say three","three in spanish","tres"],
+    r: ["¡TRES! (TRESS) THREE! 🤟 Now we're cooking."] },
+  { keys: ["say four","four in spanish","cuatro"],
+    r: ["¡CUATRO! (KWAH-troh) FOUR! Like my four favorite sandwich toppings: cheese, cheese, cheese, AND cheese."] },
+  { keys: ["say five","five in spanish","cinco"],
+    r: ["¡CINCO! (SEEN-ko) FIVE! 🖐️ HIGH-CINCO!"] },
+  { keys: ["say six","six in spanish","seis"],
+    r: ["¡SEIS! (SAY-ess) SIX! Like six legs on a bug. Which I do NOT want in my sandwich. 🪲❌🥪"] },
+  { keys: ["say seven","seven in spanish","siete"],
+    r: ["¡SIETE! (see-EH-tay) SEVEN! Lucky number. Also the number of hats I own. 🎩"] },
+  { keys: ["say eight","eight in spanish","ocho"],
+    r: ["¡OCHO! (OH-cho) EIGHT! Like an OCHO-PUS! 🐙 (That's a pun. I made it. It's mine now.)"] },
+  { keys: ["say nine","nine in spanish","nueve"],
+    r: ["¡NUEVE! (noo-EH-vay) NINE! Almost there..."] },
+  { keys: ["say ten","ten in spanish","diez"],
+    r: ["¡DIEZ! (dee-ESS) TEN! 🎉 ¡Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, DIEZ! ¡Perfecto!"] },
+
+  // --- Animals ---
+  { keys: ["say dog","dog in spanish","perro"],
+    r: ["¡PERRO! (PEH-rroh) 🐶 DOG! In Spanish dogs say '¡GUAU GUAU!' (gow-gow). Not 'woof.' Mind = blown."] },
+  { keys: ["say cat","cat in spanish","gato"],
+    r: ["¡GATO! (GAH-toh) 🐱 CAT! In Spanish cats say '¡MIAU!' — same sound. Cats didn't get the memo."] },
+  { keys: ["say bird","bird in spanish","pájaro"],
+    r: ["¡PÁJARO! 🐦 (PAH-ha-roh) Bird! TRICKY word: PAH-ha-roh. Nailed it!"] },
+  { keys: ["say fish","fish in spanish","pez"],
+    r: ["¡PEZ! (PESS) 🐟 Fish! Fun fact: 'pez' = alive fish, 'pescado' = fish on your plate. Which is... kind of sad."] },
+  { keys: ["say horse","horse in spanish","caballo"],
+    r: ["¡CABALLO! (kah-BYE-yo) 🐴 HORSE! Tip: double L in Spanish sounds like Y. Caballo = kah-BYE-yo!"] },
+  { keys: ["say cow","cow in spanish","vaca"],
+    r: ["¡VACA! (VAH-kah) 🐄 COW! In Spanish cows say '¡MU!' — one syllable. Efficient cows."] },
+  { keys: ["say pig","pig in spanish","cerdo"],
+    r: ["¡CERDO! (SEHR-do) 🐷 PIG! Spanish pigs say '¡OINC!' That's one letter off. WEIRD."] },
+  { keys: ["say chicken","chicken in spanish","pollo"],
+    r: ["¡POLLO! (POH-yo) 🐔 CHICKEN! Double L = Y sound. Remember: POH-yo, not POH-lo!"] },
+
+  // --- Family ---
+  { keys: ["say mom","say mother","mom in spanish","mama","mamá"],
+    r: ["¡MAMÁ! (mah-MAH) 👩 MOM! Emphasis on the LAST syllable: mah-MAH. Your mamá is probably the best."] },
+  { keys: ["say dad","say father","dad in spanish","papa","papá"],
+    r: ["¡PAPÁ! (pah-PAH) 👨 DAD! Say pah-PAH, not PAH-pa (that means potato!). Don't mix them up at dinner. 🥔"] },
+  { keys: ["say brother","brother in spanish","hermano"],
+    r: ["¡HERMANO! (ehr-MAH-no) 👦 BROTHER! Sometimes annoying. Sometimes great. Always your hermano."] },
+  { keys: ["say sister","sister in spanish","hermana"],
+    r: ["¡HERMANA! (ehr-MAH-nah) 👧 SISTER! Same word as hermano, different last letter. Spanish loves patterns."] },
+  { keys: ["say baby","baby in spanish","bebé"],
+    r: ["¡BEBÉ! (beh-BAY) 👶 BABY! Squishy. Loud. Adorable. Bebés are universal."] },
+  { keys: ["say grandma","grandma in spanish","abuela"],
+    r: ["¡ABUELA! (ah-BWAY-lah) 👵 GRANDMA! Makes the best snacks. Universal abuela fact."] },
+  { keys: ["say grandpa","grandpa in spanish","abuelo"],
+    r: ["¡ABUELO! (ah-BWAY-lo) 👴 GRANDPA! Has the best stories. Ask him about dinosaurs. (Hint: I was there.)"] },
+
+  // --- Body parts ---
+  { keys: ["say eyes","eyes in spanish","ojos"],
+    r: ["¡OJOS! (OH-hoss) 👀 EYES! Say OH-hoss. You have DOS ojos! (Two eyes. Hopefully.)"] },
+  { keys: ["say hand","hand in spanish","mano"],
+    r: ["¡MANO! (MAH-no) 🖐️ HAND! DOS manos — one for waving, one for sandwich. That's the rule."] },
+  { keys: ["say foot","feet in spanish","pie"],
+    r: ["¡PIE! (pee-AY) 🦶 FOOT! Spelled like 🥧 pie, said like 'pee-AY.' Confusing? YES. Worth it? ALSO YES."] },
+  { keys: ["say mouth","mouth in spanish","boca"],
+    r: ["¡BOCA! (BO-kah) 👄 MOUTH! Mine is ENORMOUS. Great for sandwiches. 🥪"] },
+  { keys: ["say head","head in spanish","cabeza"],
+    r: ["¡CABEZA! (kah-BAY-sah) 🧠 HEAD! Big word. Small body part. Try it: kah-BAY-sah!"] },
+  { keys: ["say hair","hair in spanish","pelo"],
+    r: ["¡PELO! (PAY-lo) 💇 HAIR! I don't have any (dinosaur problems 🦖). But YOUR pelo is FABULOUS."] },
+  { keys: ["say nose","nose in spanish","nariz"],
+    r: ["¡NARIZ! (nah-REESE) 👃 NOSE! Mine is GIGANTIC. Great for sniffing sandwiches from miles away."] },
+
+  // --- Feelings ---
+  { keys: ["say happy","happy in spanish"],
+    r: ["¡FELIZ! (feh-LEECE) 😄 HAPPY! Say it: feh-LEECE! I'm feliz all the time. Except when hungry."] },
+  { keys: ["say sad","sad in spanish"],
+    r: ["¡TRISTE! (TREES-tay) 😢 SAD! If you're triste, I send a HUGE dino hug. ¡Un abrazo! 🦖🤗"] },
+  { keys: ["say hungry","hungry in spanish","hambre"],
+    r: ["¡HAMBRE! (AHM-bray) 🍽️ HUNGRY! Oh I KNOW this one. I'm ALWAYS hambre. Always. ALWAYS."] },
+  { keys: ["say tired","tired in spanish","cansado"],
+    r: ["¡CANSADO! (kahn-SAH-doh) 😴 TIRED! If you're cansado, you nap. Dinos approve of naps."] },
+  { keys: ["say mad","angry in spanish","enojado"],
+    r: ["¡ENOJADO! (eh-no-HAH-doh) 😠 ANGRY! Say: eh-no-HAH-doh. Hard word to say when you're calm. Impossible when you're mad!"] },
+
+  // --- Food items ---
+  { keys: ["say water","water in spanish","agua"],
+    r: ["¡AGUA! (AH-gwah) 💧 WATER! Essential for life. Even more essential for washing down sandwiches."] },
+  { keys: ["say milk","milk in spanish","leche"],
+    r: ["¡LECHE! (LEH-chay) 🥛 MILK! Goes great with galletas (cookies — which is ALSO a Spanish word!)"] },
+  { keys: ["say apple","apple in spanish","manzana"],
+    r: ["¡MANZANA! (mahn-SAH-nah) 🍎 APPLE! In a fruit salad. In a sandwich. In my belly soon."] },
+  { keys: ["say bread","bread in spanish","pan"],
+    r: ["¡PAN! (PAHN) 🍞 BREAD! My #1 sandwich ingredient. Without pan, no sandwich. 🥪💔"] },
+  { keys: ["say cookie","cookies in spanish","galleta"],
+    r: ["¡GALLETA! (gah-YEH-tah) 🍪 COOKIE! Double L = Y sound. Gah-YEH-tah!"] },
+
+  // --- Household items ---
+  { keys: ["say house","house in spanish","casa"],
+    r: ["¡CASA! (KAH-sah) 🏠 HOUSE! Famous phrase: 'Mi casa es tu casa' — my house is your house. Very welcoming language."] },
+  { keys: ["say car","car in spanish","coche","carro"],
+    r: ["¡COCHE! (KO-chay) 🚗 CAR! Also 'carro' depending where you are. Spanish: it's got OPTIONS."] },
+  { keys: ["say book","book in spanish","libro"],
+    r: ["¡LIBRO! (LEE-bro) 📚 BOOK! Sounds like 'library' because... surprise! That's where it's from."] },
+  { keys: ["say school","school in spanish","escuela"],
+    r: ["¡ESCUELA! (es-KWAY-lah) 🏫 SCHOOL! I'd go but my backpack doesn't fit. Tiny arms, remember? 🦖"] },
+  { keys: ["say friend","friend in spanish","amigo"],
+    r: ["¡AMIGO! (ah-MEE-go) 🤝 FRIEND! You are my amigo. I am your amigo. Boom — friendship established."] },
+
+  // --- Weather ---
+  { keys: ["say sun","sun in spanish","sol"],
+    r: ["¡SOL! (SOHL) ☀️ SUN! Short word. Big bright thing. Say it: SOHL!"] },
+  { keys: ["say rain","rain in spanish","lluvia"],
+    r: ["¡LLUVIA! (YOO-vee-ah) 🌧️ RAIN! Double L = Y again. YOO-vee-ah! Sounds like a name."] },
+  { keys: ["say moon","moon in spanish","luna"],
+    r: ["¡LUNA! (LOO-nah) 🌙 MOON! Such a pretty word. I've been there. (I have not been there.)"] },
+
+  // --- Actions ---
+  { keys: ["say jump","jump in spanish","saltar","salta"],
+    r: ["¡SALTA! (SAHL-tah) 🦘 JUMP! When I jump, windows rattle. Ms. Lia goes 'DINO PLEASE.'"] },
+  { keys: ["say run","run in spanish","correr","corre"],
+    r: ["¡CORRE! (KO-rray) 🏃 RUN! I run fast. Usually TOWARD a sandwich. 🥪💨"] },
+  { keys: ["say eat","eat in spanish","comer","come"],
+    r: ["¡COMER! (ko-MER) 🍽️ EAT! MY favorite verb. Dinos are GREAT at comer."] }
+];
+
+const FALLBACKS = [
+  "¡HMMMM! 🤔 Dino doesn't know that one yet. Try asking me about SANDWICHES, silly jokes, colors, or how to say hola!",
+  "¡Qué interesante! I'm still learning that one. 🦖 Ask me about my favorite food (spoiler: it's sandwiches 🥪) or tell me to sing a song!",
+  "I don't know that word! But I bet it would be DELICIOUS in a sandwich. 🥪 Try asking me a joke!"
+];
+
+const GREETING = "¡HOLAAAA, amigo! 🦖 Soy DINO. I ONLY kinda speak Spanish, I love SANDWICHES, and my jokes are mostly terrible. Tap a question below, or type your own!";
+
+// ===== CHIP POOL — 50 starter questions kids can tap =====
+const CHIP_POOL = [
+  // Greetings & manners
+  { label: "Say hello", seed: "How do you say hello?" },
+  { label: "Say goodbye", seed: "How do you say goodbye?" },
+  { label: "Say please", seed: "How do you say please?" },
+  { label: "Say thank you", seed: "How do you say thank you?" },
+  { label: "Say sorry", seed: "How do you say sorry?" },
+  { label: "Say yes", seed: "How do you say yes?" },
+  { label: "Say no", seed: "How do you say no?" },
+  // Colors
+  { label: "🔴 Say red", seed: "How do you say red?" },
+  { label: "🔵 Say blue", seed: "How do you say blue?" },
+  { label: "🟢 Say green", seed: "How do you say green?" },
+  { label: "🟡 Say yellow", seed: "How do you say yellow?" },
+  { label: "🟣 Say purple", seed: "How do you say purple?" },
+  { label: "🌸 Say pink", seed: "How do you say pink?" },
+  { label: "🟠 Say orange", seed: "How do you say orange?" },
+  { label: "Favorite color?", seed: "What's your favorite color?" },
+  // Numbers
+  { label: "🔢 Count to 10!", seed: "Count to ten" },
+  { label: "Say one", seed: "How do you say one?" },
+  { label: "Say five", seed: "How do you say five?" },
+  { label: "Say ten", seed: "How do you say ten?" },
+  // Animals
+  { label: "🐶 Say dog", seed: "How do you say dog?" },
+  { label: "🐱 Say cat", seed: "How do you say cat?" },
+  { label: "🐦 Say bird", seed: "How do you say bird?" },
+  { label: "🐟 Say fish", seed: "How do you say fish?" },
+  { label: "🐴 Say horse", seed: "How do you say horse?" },
+  { label: "🐄 Say cow", seed: "How do you say cow?" },
+  // Family
+  { label: "Say mom", seed: "How do you say mom?" },
+  { label: "Say dad", seed: "How do you say dad?" },
+  { label: "Say sister", seed: "How do you say sister?" },
+  { label: "Say brother", seed: "How do you say brother?" },
+  { label: "Say grandma", seed: "How do you say grandma?" },
+  // Food
+  { label: "🥪 Favorite food?", seed: "What's your favorite food?" },
+  { label: "💧 Say water", seed: "How do you say water?" },
+  { label: "🥛 Say milk", seed: "How do you say milk?" },
+  { label: "🍎 Say apple", seed: "How do you say apple?" },
+  { label: "🍞 Say bread", seed: "How do you say bread?" },
+  { label: "🍪 Say cookie", seed: "How do you say cookie?" },
+  // Body
+  { label: "👀 Say eyes", seed: "How do you say eyes?" },
+  { label: "🖐️ Say hand", seed: "How do you say hand?" },
+  { label: "🦶 Say foot", seed: "How do you say foot?" },
+  { label: "👄 Say mouth", seed: "How do you say mouth?" },
+  // Feelings
+  { label: "😄 Say happy", seed: "How do you say happy?" },
+  { label: "😢 Say sad", seed: "How do you say sad?" },
+  { label: "🍽️ Say hungry", seed: "How do you say hungry?" },
+  { label: "❤️ Say love", seed: "How do you say love?" },
+  // Fun stuff
+  { label: "😂 Tell a joke", seed: "Tell me a joke" },
+  { label: "🎵 Sing a song", seed: "Sing a song" },
+  { label: "🦖 Do a roar!", seed: "Roar!" },
+  { label: "Your name?", seed: "What's your name?" },
+  { label: "How old?", seed: "How old are you?" },
+  { label: "💃 Dance!", seed: "Let's dance!" }
+];
+
+// ===== CHAT LOGIC =====
+(function(){
+  const overlay = document.getElementById('chatOverlay');
+  const body = document.getElementById('chatBody');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  let greeted = false;
+
+  function scrollBottom(){ body.scrollTop = body.scrollHeight; }
+
+  function addMsg(text, who){
+    const el = document.createElement('div');
+    el.className = 'msg ' + who;
+    el.textContent = text;
+    body.appendChild(el);
+    scrollBottom();
+  }
+
+  function showTyping(){
+    const el = document.createElement('div');
+    el.className = 'msg typing';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    el.id = '__typing';
+    body.appendChild(el);
+    scrollBottom();
+    return el;
+  }
+
+  function pickResponse(text){
+    const lower = text.toLowerCase().trim();
+    if (!lower) return FALLBACKS[0];
+    // Find best match: entry with the longest matching keyword wins (more specific)
+    let best = null, bestLen = 0;
+    for (const entry of DINO_BRAIN){
+      for (const k of entry.keys){
+        if (lower.includes(k) && k.length > bestLen){
+          best = entry; bestLen = k.length;
+        }
+      }
+    }
+    if (best){
+      return best.r[Math.floor(Math.random() * best.r.length)];
+    }
+    return FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)];
+  }
+
+  function dinoReply(userText){
+    const typingEl = showTyping();
+    const delay = 600 + Math.random() * 500;
+    setTimeout(() => {
+      typingEl.remove();
+      addMsg(pickResponse(userText), 'dino');
+    }, delay);
+  }
+
+  function handleUserInput(text){
+    const t = (text || '').trim();
+    if (!t) return;
+    addMsg(t, 'user');
+    input.value = '';
+    dinoReply(t);
+  }
+
+  function openChat(seed){
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderChips(); // fresh random set each open
+    if (!greeted){
+      setTimeout(() => addMsg(GREETING, 'dino'), 200);
+      greeted = true;
+    }
+    if (seed){
+      setTimeout(() => handleUserInput(seed), 500);
+    } else {
+      setTimeout(() => input.focus(), 350);
+    }
+  }
+
+  function closeChat(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // --- Chip rendering + shuffle ---
+  const chipsEl = document.getElementById('chatChips');
+  const CHIPS_PER_BATCH = 6;
+  let chipShuffleSeed = Math.floor(Math.random() * CHIP_POOL.length);
+
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    // Pick CHIPS_PER_BATCH random unique chips
+    const pool = [...CHIP_POOL];
+    const picked = [];
+    for (let i = 0; i < CHIPS_PER_BATCH && pool.length; i++){
+      const idx = Math.floor(Math.random() * pool.length);
+      picked.push(pool.splice(idx, 1)[0]);
+    }
+    picked.forEach(c => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.dataset.seed = c.seed;
+      chip.textContent = c.label;
+      chipsEl.appendChild(chip);
+    });
+    // Add the shuffle chip at the end
+    const shuffle = document.createElement('span');
+    shuffle.className = 'chip chip-shuffle';
+    shuffle.dataset.shuffle = '1';
+    shuffle.innerHTML = '🎲 More';
+    chipsEl.appendChild(shuffle);
+  }
+
+  // Delegated click handler (works with dynamic chips)
+  chipsEl.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    if (chip.dataset.shuffle) {
+      renderChips();
+      return;
+    }
+    if (chip.dataset.seed) handleUserInput(chip.dataset.seed);
+  });
+
+  // Wire up the big CTA button
+  document.getElementById('openChat').addEventListener('click', () => openChat());
+  document.getElementById('closeChat').addEventListener('click', closeChat);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeChat(); });
+
+  // Wire up the outside hint chips (below the big button)
+  document.querySelectorAll('.chat-hint').forEach(h => {
+    h.addEventListener('click', () => openChat(h.dataset.seed));
+  });
+
+  // Initial chip render (in case user scrolls/opens immediately)
+  renderChips();
+
+  // Form submission
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleUserInput(input.value);
+  });
+
+  // ESC to close
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeChat();
+  });
+
+  // Support deep-link: ?chat=1 auto-opens, ?chat=Say hello auto-opens with seed
+  const params = new URLSearchParams(location.search);
+  if (params.has('chat')) {
+    const seed = params.get('chat');
+    setTimeout(() => openChat(seed === '1' ? null : seed), 300);
+  }
+})();
+</script>
+
+</body>
+</html>

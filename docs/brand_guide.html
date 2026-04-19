@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Language U — Brand Reference Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#F47B3C;
+    --orange-light:#FFB26B;
+    --orange-dark:#A63F18;
+    --cream:#FFF6EA;
+    --teal:#3AA6A0;
+    --teal-light:#B7E3DF;
+    --yellow:#F8D14A;
+    --pink:#F48BA5;
+    --maroon:#A63F18;
+    --ink:#2B3A45;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:48px 40px}
+  .top{background:var(--ink);color:#fff;padding:40px;border-radius:20px;margin-bottom:40px;text-align:center}
+  .top .eyebrow{color:var(--yellow);font-weight:800;font-size:12px;letter-spacing:4px;text-transform:uppercase}
+  .top h1{font-family:'Fredoka',serif;font-size:54px;margin:8px 0 6px;font-weight:700}
+  .top p{margin:0;opacity:.85;font-size:16px}
+
+  section{background:#fff;border-radius:16px;padding:32px 36px;margin-bottom:28px;border:3px solid var(--ink)}
+  section h2{font-family:'Fredoka',sans-serif;font-size:28px;color:var(--orange);margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  section h2 .num{background:var(--yellow);color:var(--ink);width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+  section p.lede{color:#4a5560;margin:0 0 20px;font-size:15px}
+  h3{font-family:'Fredoka',sans-serif;font-size:18px;color:var(--ink);margin:24px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--cream)}
+
+  /* Color palette */
+  .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .swatch{border-radius:12px;padding:16px;border:2px solid var(--ink);min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+  .swatch .hex{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700}
+  .swatch .name{font-weight:800;font-size:14px;margin-top:4px}
+  .swatch .use{font-size:11px;opacity:.75;margin-top:2px}
+  .sw-orange{background:var(--orange);color:#fff}
+  .sw-maroon{background:var(--maroon);color:#fff}
+  .sw-teal{background:var(--teal);color:#fff}
+  .sw-yellow{background:var(--yellow);color:var(--ink)}
+  .sw-pink{background:var(--pink);color:var(--ink)}
+  .sw-cream{background:var(--cream);color:var(--ink)}
+  .sw-ink{background:var(--ink);color:#fff}
+  .sw-tealL{background:var(--teal-light);color:var(--ink)}
+
+  /* Wordmarks */
+  .mark-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .mark-card{padding:32px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:180px;text-align:center;border:2px solid var(--ink)}
+  .mark-card .label{font-size:12px;font-weight:700;color:#7a8693;letter-spacing:2px;text-transform:uppercase;margin-top:16px}
+  .mark-main{background:var(--cream)}
+  .mark-dino{background:var(--orange);color:#fff}
+  .mark-dino .label{color:#FFD29A}
+
+  .wm-lia{font-family:'Fredoka',sans-serif;font-size:42px;font-weight:700;color:var(--ink)}
+  .wm-lia em{color:var(--orange);font-style:normal}
+  .wm-lia-sub{font-family:'Nunito',sans-serif;font-style:italic;font-size:15px;color:var(--orange);margin-top:2px}
+
+  .wm-dino{font-family:'Fredoka',sans-serif;font-size:72px;font-weight:700;color:#fff;letter-spacing:-2px;line-height:1}
+  .wm-dino .rex{display:inline-block;transform:rotate(-8deg);margin:0 -2px}
+  .wm-dino-sub{font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;letter-spacing:3px;margin-top:10px;color:var(--yellow)}
+
+  /* Typography */
+  .type-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .type-card{background:var(--cream);padding:24px;border-radius:12px;border:2px solid var(--ink)}
+  .type-card .face{font-size:48px;line-height:1;margin:0}
+  .type-card.h1 .face{font-family:'Fredoka',sans-serif;font-weight:700}
+  .type-card.body .face{font-family:'Nunito',sans-serif;font-weight:400;font-size:32px}
+  .type-card .name{font-weight:800;font-size:13px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin:14px 0 4px}
+  .type-card .stats{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7a8693}
+
+  /* Dino character library */
+  .dino-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .dino-card{background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:12px;text-align:center}
+  .dino-card img{width:100%;height:140px;object-fit:contain;background:#fff;border-radius:8px}
+  .dino-card .name{font-weight:800;font-size:13px;margin-top:8px}
+  .dino-card .use{font-size:11px;color:#7a8693}
+
+  /* Voice / personality */
+  .voice{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .voice-col{background:var(--cream);padding:20px;border-radius:12px;border:2px solid var(--ink)}
+  .voice-col h4{margin:0 0 10px;font-family:'Fredoka',sans-serif;font-size:18px}
+  .voice-col.do h4{color:#2a7a35}
+  .voice-col.dont h4{color:#B9441E}
+  .voice-col ul{margin:0;padding-left:20px}
+  .voice-col li{margin:6px 0;font-size:14px}
+
+  /* Usage dos/donts */
+  .rules{margin-top:12px}
+  .rule{padding:12px 16px;border-radius:10px;margin-bottom:8px;display:flex;gap:14px;align-items:flex-start}
+  .rule.do{background:#E6F2E9;border-left:5px solid #2a7a35}
+  .rule.dont{background:#FDE6E0;border-left:5px solid #B9441E}
+  .rule-icon{font-size:20px;flex-shrink:0}
+
+  footer{text-align:center;padding:40px 0;color:#7a8693;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<div class="top">
+  <div class="eyebrow">INTERNAL REFERENCE · v1</div>
+  <h1>Language U · Brand System</h1>
+  <p>Colors, type, character library, and voice guidelines for anyone designing with the brand.</p>
+</div>
+
+<!-- 1. COLOR PALETTE -->
+<section>
+  <h2><span class="num">1</span> Color Palette</h2>
+  <p class="lede">Pulled from Lia's existing site + print materials. Use these hex values consistently across print + digital.</p>
+
+  <h3>Primary — orange + maroon</h3>
+  <div class="palette">
+    <div class="swatch sw-orange"><div class="name">Dino Orange</div><div class="hex">#F47B3C</div><div class="use">Hero CTAs, headlines, primary brand</div></div>
+    <div class="swatch sw-maroon"><div class="name">Dino Maroon</div><div class="hex">#A63F18</div><div class="use">Dino's body color, accents, dark variant</div></div>
+    <div class="swatch sw-yellow"><div class="name">Canta Yellow</div><div class="hex">#F8D14A</div><div class="use">Highlights, drop-shadows, "fun" accent</div></div>
+    <div class="swatch sw-ink"><div class="name">Ink</div><div class="hex">#2B3A45</div><div class="use">Body text, outlines, professional moments</div></div>
+  </div>
+
+  <h3 style="margin-top:22px">Supporting — teal + pink + cream</h3>
+  <div class="palette">
+    <div class="swatch sw-teal"><div class="name">Fiesta Teal</div><div class="hex">#3AA6A0</div><div class="use">Secondary buttons, user chat bubbles</div></div>
+    <div class="swatch sw-tealL"><div class="name">Sky Teal</div><div class="hex">#B7E3DF</div><div class="use">Background gradients, music content</div></div>
+    <div class="swatch sw-pink"><div class="name">Flamingo Pink</div><div class="hex">#F48BA5</div><div class="use">Kids/cute moments, stickers, hearts</div></div>
+    <div class="swatch sw-cream"><div class="name">Cream</div><div class="hex">#FFF6EA</div><div class="use">Background, warmth, "paper" base</div></div>
+  </div>
+</section>
+
+<!-- 2. WORDMARKS -->
+<section>
+  <h2><span class="num">2</span> Wordmarks</h2>
+  <p class="lede">Two marks: the primary <b>Language U</b> wordmark (existing — don't redraw), and a playful <b>DINO</b> secondary mark for when Dino is the star (stickers, chat, Instagram).</p>
+
+  <div class="mark-grid">
+    <div class="mark-card mark-main">
+      <div class="wm-lia">LANGUAGE <em>U</em></div>
+      <div class="wm-lia-sub">Spanish through Fun</div>
+      <div class="label">PRIMARY · for anything with Ms. Lia voice</div>
+    </div>
+    <div class="mark-card mark-dino">
+      <div class="wm-dino"><span class="rex">D</span>IN<span class="rex">O</span> 🦖</div>
+      <div class="wm-dino-sub">— AMIGO EN CHIEF —</div>
+      <div class="label">SECONDARY · for Dino-first moments</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">When to use which</h3>
+  <div class="rules">
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Use LANGUAGE U</b> on anything educators, parents, or schools see — website nav, business cards, invoices, B2B posters, email sigs.</div></div>
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Use DINO mark</b> when kids are the audience — stickers, Instagram posts, chat widget, recruitment posters, the "Meet Dino" page.</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't use both simultaneously</b> in the same eye-line — creates visual clutter. Pick the lead.</div></div>
+  </div>
+</section>
+
+<!-- 3. TYPOGRAPHY -->
+<section>
+  <h2><span class="num">3</span> Typography</h2>
+  <p class="lede">Free Google Fonts (drop-in compatible with Squarespace, Canva, any web tool). Total system is just 2 font families.</p>
+
+  <div class="type-grid">
+    <div class="type-card h1">
+      <p class="face">Meet Dino.</p>
+      <div class="name">HEADLINES → Fredoka</div>
+      <div class="stats">Weights: 500, 700 · Google Fonts · Use for page titles, big CTAs, playful moments</div>
+    </div>
+    <div class="type-card body">
+      <p class="face">¡Hola, amigo!</p>
+      <div class="name">BODY + UI → Nunito</div>
+      <div class="stats">Weights: 400, 600, 800 · Google Fonts · Use for paragraphs, buttons, forms, captions</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Sizes &amp; hierarchy</h3>
+  <table style="width:100%;border-collapse:collapse;margin-top:10px;font-family:-apple-system,system-ui,sans-serif">
+    <thead><tr style="background:var(--ink);color:#fff"><th style="padding:10px 14px;text-align:left">Use</th><th style="padding:10px 14px;text-align:left">Font</th><th style="padding:10px 14px;text-align:left">Weight</th><th style="padding:10px 14px;text-align:left">Size (desktop)</th></tr></thead>
+    <tbody style="font-size:14px">
+      <tr><td style="padding:10px 14px;border-bottom:1px solid #eee">Hero headline</td><td style="padding:10px 14px;border-bottom:1px solid #eee">Fredoka</td><td style="padding:10px 14px;border-bottom:1px solid #eee">700</td><td style="padding:10px 14px;border-bottom:1px solid #eee">72–80px</td></tr>
+      <tr><td style="padding:10px 14px;border-bottom:1px solid #eee">Section heading</td><td style="padding:10px 14px;border-bottom:1px solid #eee">Fredoka</td><td style="padding:10px 14px;border-bottom:1px solid #eee">500–700</td><td style="padding:10px 14px;border-bottom:1px solid #eee">36–46px</td></tr>
+      <tr><td style="padding:10px 14px;border-bottom:1px solid #eee">Sub-heading</td><td style="padding:10px 14px;border-bottom:1px solid #eee">Nunito</td><td style="padding:10px 14px;border-bottom:1px solid #eee">800</td><td style="padding:10px 14px;border-bottom:1px solid #eee">18–22px</td></tr>
+      <tr><td style="padding:10px 14px;border-bottom:1px solid #eee">Body</td><td style="padding:10px 14px;border-bottom:1px solid #eee">Nunito</td><td style="padding:10px 14px;border-bottom:1px solid #eee">400</td><td style="padding:10px 14px;border-bottom:1px solid #eee">16–18px</td></tr>
+      <tr><td style="padding:10px 14px;border-bottom:1px solid #eee">Caption / eyebrow</td><td style="padding:10px 14px;border-bottom:1px solid #eee">Nunito</td><td style="padding:10px 14px;border-bottom:1px solid #eee">800 (uppercase, letter-spaced)</td><td style="padding:10px 14px;border-bottom:1px solid #eee">12–14px</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4. DINO CHARACTER LIBRARY -->
+<section>
+  <h2><span class="num">4</span> Dino Character Library</h2>
+  <p class="lede">Dino has <b>two modes</b>: the real plush puppet (for emotional/human moments) and the illustrated red T-Rex (for marketing and whimsical moments). Use them deliberately.</p>
+
+  <h3>The illustrated character</h3>
+  <div class="dino-grid">
+    <div class="dino-card">
+      <img src="dino_candidate_15.png" alt="Dino with map"/>
+      <div class="name">🗺️ Explorer Dino</div>
+      <div class="use">Classes, adventures, curriculum</div>
+    </div>
+    <div class="dino-card">
+      <img src="dino_candidate_16.png" alt="Dino with calendar"/>
+      <div class="name">📅 Planner Dino</div>
+      <div class="use">Events, schedules, calendar</div>
+    </div>
+    <div class="dino-card">
+      <img src="dino_homepage_copy.png" alt="Dino with cake"/>
+      <div class="name">🎂 Party Dino</div>
+      <div class="use">Birthday parties, celebrations</div>
+    </div>
+    <div class="dino-card">
+      <img src="dino_candidate_banner.png" alt="Dino on Spanish Adventures banner"/>
+      <div class="name">🎵 Adventure Dino</div>
+      <div class="use">Homepage hero, music, campaigns</div>
+    </div>
+  </div>
+
+  <h3>The real puppet</h3>
+  <div class="dino-grid" style="grid-template-columns:repeat(2,1fr);gap:14px">
+    <div class="dino-card">
+      <img src="dino_puppet_library.jpg" alt="Real Dino puppet with Ms. Lia and kid" style="height:220px;object-fit:cover"/>
+      <div class="name">Puppet in action</div>
+      <div class="use">Use for testimonials, "Meet Dino" sections, anywhere you want to humanize the brand</div>
+    </div>
+    <div class="dino-card">
+      <img src="dino_puppet_halloween.jpg" alt="Dino face with grinning kid" style="height:220px;object-fit:cover"/>
+      <div class="name">Close-up puppet</div>
+      <div class="use">Perfect for social posts, Instagram, "in the wild" moments</div>
+    </div>
+  </div>
+
+  <div class="rules" style="margin-top:22px">
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Match Dino mode to message.</b> Explorer Dino on a classes page. Party Dino on a birthday page. Real puppet for emotional moments ("meet the real Dino").</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't mix illustrated + puppet in the same artwork.</b> They live in different worlds. Let each mode breathe.</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't recolor Dino.</b> He is deep maroon/red with a cream belly. Not green, not blue, not purple. His color IS his identity.</div></div>
+  </div>
+</section>
+
+<!-- 5. VOICE -->
+<section>
+  <h2><span class="num">5</span> Voice &amp; Tone</h2>
+  <p class="lede">Two voices: <b>Ms. Lia</b> (warm teacher, talks to parents) and <b>Dino</b> (goofy sandwich-obsessed T-Rex, talks to kids).</p>
+
+  <h3>Ms. Lia voice</h3>
+  <div class="voice">
+    <div class="voice-col do">
+      <h4>✓ Do</h4>
+      <ul>
+        <li>Warm, enthusiastic, inclusive ("amigos," "you all")</li>
+        <li>Use emojis sparingly — 1–2 per post</li>
+        <li>Lead with transformation ("your kid will sing in Spanish")</li>
+        <li>Credit kids' confidence over grades</li>
+      </ul>
+    </div>
+    <div class="voice-col dont">
+      <h4>✗ Don't</h4>
+      <ul>
+        <li>Use academic jargon ("phonological awareness")</li>
+        <li>Promise specific grade-level outcomes</li>
+        <li>Write with corporate distance ("our solutions")</li>
+        <li>Apologize or hedge ("maybe we could…")</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Dino voice</h3>
+  <div class="voice">
+    <div class="voice-col do">
+      <h4>✓ Do</h4>
+      <ul>
+        <li>Cheesy, goofy, DAD-JOKE energy</li>
+        <li>Mention sandwiches every chance you get 🥪</li>
+        <li>Mix Spanish words with exaggerated pronunciation</li>
+        <li>Self-aware of T-Rex tiny arms</li>
+        <li>ALL CAPS for excitement. Sparingly.</li>
+        <li>Give pronunciation hints baked in: "¡ROJO! (ROH-ho)"</li>
+      </ul>
+    </div>
+    <div class="voice-col dont">
+      <h4>✗ Don't</h4>
+      <ul>
+        <li>Scold, correct, or "teach at" kids</li>
+        <li>Be sarcastic or mean-spirited</li>
+        <li>Go for bathroom humor beyond "poop" as a word</li>
+        <li>Use adult/parenting language</li>
+        <li>Speak in perfect grammar — Dino is playful</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TAGLINE BANK -->
+<section>
+  <h2><span class="num">6</span> Tagline Bank</h2>
+  <p class="lede">Core taglines — use consistently across materials.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px">
+    <div style="background:var(--cream);padding:18px;border-radius:12px;border:2px solid var(--ink)"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:var(--orange)">PRIMARY</div><div style="font-family:'Fredoka',sans-serif;font-size:24px;margin-top:6px">Spanish through Fun</div></div>
+    <div style="background:var(--cream);padding:18px;border-radius:12px;border:2px solid var(--ink)"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:var(--orange)">CAMPAIGN</div><div style="font-family:'Fredoka',sans-serif;font-size:24px;margin-top:6px">Spanish Adventures</div></div>
+    <div style="background:var(--cream);padding:18px;border-radius:12px;border:2px solid var(--ink)"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:var(--orange)">SCHOOLS (B2B)</div><div style="font-family:'Fredoka',sans-serif;font-size:22px;margin-top:6px">Spanish your teachers don't have to teach.</div></div>
+    <div style="background:var(--cream);padding:18px;border-radius:12px;border:2px solid var(--ink)"><div style="font-size:12px;letter-spacing:2px;font-weight:800;color:var(--orange)">RECRUITMENT</div><div style="font-family:'Fredoka',sans-serif;font-size:22px;margin-top:6px">Your kid will be singing in Spanish by Friday.</div></div>
+  </div>
+</section>
+
+<!-- 7. QUICK DESIGN RULES -->
+<section>
+  <h2><span class="num">7</span> Quick Design Rules</h2>
+  <div class="rules">
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Use warm backgrounds.</b> Cream, orange gradient, teal-to-cream. Never pure white for emotional content.</div></div>
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Keep strokes consistent.</b> Ink outlines are 3–8px. Drop shadows are solid (no blur) — 4–10px offset.</div></div>
+    <div class="rule do"><span class="rule-icon">✓</span><div><b>Rounded corners everywhere.</b> Buttons and cards use 12–24px radius. Nothing is sharp-cornered.</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't use photo stock.</b> Use only real Lia/kid photos or the illustrated characters. Stock photos break the warmth.</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't use thin modern fonts.</b> Montserrat Light, Helvetica Neue 300, etc. kill the playful energy. Stay with Fredoka / Nunito.</div></div>
+    <div class="rule dont"><span class="rule-icon">✗</span><div><b>Don't use gradients in text.</b> Drop-shadow layered text (two-tone maroon/white or maroon/orange) is the move.</div></div>
+  </div>
+</section>
+
+<footer>
+  Language U · Brand Reference · v1 · Built for Lia Andrews · April 2026
+</footer>
+
+</div>
+</body>
+</html>
